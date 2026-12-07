@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://3o5i8kwgeh0s"]
+
+[ext_resource type="Texture2D" uid="uid://d4jsewdy7hbi0" path="res://assets/knight_parts/shadow.png" id="1_1jxqw"]
+[ext_resource type="Script" uid="uid://da7hdx3t4ph1k" path="res://scenes/player_movement.gd" id="1_smehm"]
+[ext_resource type="Texture2D" uid="uid://bkyju8jr2odkw" path="res://assets/knight_parts/cape.png" id="2_dw050"]
+[ext_resource type="Texture2D" uid="uid://i8686d2j745a" path="res://assets/knight_parts/foot_back.png" id="3_b26j0"]
+[ext_resource type="Texture2D" uid="uid://cxgenejxuqvlh" path="res://assets/knight_parts/foot_front.png" id="4_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://88c1awu55y6" path="res://assets/knight_parts/body.png" id="5_nvl01"]
+[ext_resource type="Texture2D" uid="uid://c4b8irh30d2jr" path="res://assets/knight_parts/head.png" id="6_ivps1"]
+[ext_resource type="Texture2D" uid="uid://hbporf0jb6ci" path="res://assets/knight_parts/sword.png" id="7_urp6f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s6ry7"]
+radius = 15.0
+height = 70.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1888285931]
+motion_mode = 1
+script = ExtResource("1_smehm")
+
+[node name="Visual" type="Node2D" parent="." unique_id=2004633855]
+scale = Vector2(0.75, 0.75)
+
+[node name="Shadow" type="Sprite2D" parent="Visual" unique_id=1392130357]
+position = Vector2(0, -90)
+texture = ExtResource("1_1jxqw")
+
+[node name="Cape" type="Sprite2D" parent="Visual" unique_id=1804345491]
+position = Vector2(0, -90)
+texture = ExtResource("2_dw050")
+
+[node name="FootBack" type="Sprite2D" parent="Visual" unique_id=2025822537]
+position = Vector2(0, -90)
+texture = ExtResource("3_b26j0")
+
+[node name="FootFront" type="Sprite2D" parent="Visual" unique_id=267307819]
+position = Vector2(0, -90)
+texture = ExtResource("4_n7ghd")
+
+[node name="Body" type="Sprite2D" parent="Visual" unique_id=1364123625]
+position = Vector2(0, -90)
+texture = ExtResource("5_nvl01")
+
+[node name="Head" type="Sprite2D" parent="Visual" unique_id=907977260]
+position = Vector2(0, -90)
+texture = ExtResource("6_ivps1")
+
+[node name="Sword" type="Sprite2D" parent="Visual" unique_id=2036456011]
+position = Vector2(61, -43)
+rotation = 0.34906584
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("7_urp6f")
+offset = Vector2(0, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108972095]
+position = Vector2(1, -12)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_s6ry7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=215010835]
