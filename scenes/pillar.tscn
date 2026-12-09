@@ -6,6 +6,7 @@
 size = Vector2(83, 44)
 
 [node name="Pillar" type="StaticBody2D" unique_id=1896377077]
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1801474408]
 position = Vector2(0, -114)

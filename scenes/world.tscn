@@ -23,6 +23,7 @@ texture_region_size = Vector2i(128, 128)
 [sub_resource type="TileSet" id="TileSet_iv5rm"]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_036b0")
 
 [node name="World" type="Node2D" unique_id=1920589346]
@@ -37,7 +38,10 @@ tile_set = SubResource("TileSet_cxoco")
 tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAKAP//AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_iv5rm")
 
-[node name="Pillar" parent="." unique_id=1896377077 instance=ExtResource("4_k0juu")]
+[node name="Environment" type="Node2D" parent="." unique_id=783842434]
+y_sort_enabled = true
+
+[node name="Pillar" parent="Environment" unique_id=1896377077 instance=ExtResource("4_k0juu")]
 position = Vector2(405, 332)
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("3_71j4m")]
