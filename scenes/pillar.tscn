@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ddhuivtydj1px"]
+
+[ext_resource type="Texture2D" uid="uid://1uelqx6v7pem" path="res://assets/citadel_assets/pillar.png" id="1_fv82l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqueh"]
+size = Vector2(83, 44)
+
+[node name="Pillar" type="StaticBody2D" unique_id=1896377077]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1801474408]
+position = Vector2(0, -114)
+texture = ExtResource("1_fv82l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=971684501]
+position = Vector2(-0.5, -35)
+shape = SubResource("RectangleShape2D_rqueh")

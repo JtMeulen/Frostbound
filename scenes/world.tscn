@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://0okb6es5ryb" path="res://assets/citadel_assets/floor.png" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://cy07msbu2qofl" path="res://assets/citadel_assets/wall.png" id="2_k0juu"]
 [ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="3_71j4m"]
+[ext_resource type="PackedScene" uid="uid://ddhuivtydj1px" path="res://scenes/pillar.tscn" id="4_k0juu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aqk2v"]
 texture = ExtResource("1_4wyf3")
@@ -35,6 +36,9 @@ tile_set = SubResource("TileSet_cxoco")
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1626228567]
 tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAKAP//AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_iv5rm")
+
+[node name="Pillar" parent="." unique_id=1896377077 instance=ExtResource("4_k0juu")]
+position = Vector2(405, 332)
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("3_71j4m")]
 position = Vector2(709, 357)

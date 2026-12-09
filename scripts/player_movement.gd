@@ -4,8 +4,10 @@ extends CharacterBody2D
 
 @onready var visual: Node2D = $Visual;
 @onready var base_scale := absf(visual.scale.x);
+@onready var anim: AnimationPlayer = $AnimationPlayer;
 
 var facing := Vector2.DOWN;
+var isAttacking := false;
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("left","right","up","down");
@@ -16,3 +18,12 @@ func _physics_process(_delta: float) -> void:
 		facing = direction;
 	if velocity.x != 0.0:
 		visual.scale.x = base_scale * signf(velocity.x);
+		
+	if Input.is_action_just_pressed("attack") and not isAttacking:
+		isAttacking = true;
+		anim.play("attack");
+		await anim.animation_finished;
+		isAttacking = false;
+		
+	if not isAttacking:
+		anim.play("walk" if velocity != Vector2.ZERO else "idle");
