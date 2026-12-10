@@ -56,9 +56,12 @@ position = Vector2(709, 357)
 
 [node name="Ghoul" parent="." unique_id=1592554846 groups=["enemy"] instance=ExtResource("5_71j4m")]
 position = Vector2(1195, 127)
+collision_mask = 1
 
 [node name="Ghoul2" parent="." unique_id=1769706704 instance=ExtResource("5_71j4m")]
 position = Vector2(119, 586)
+collision_mask = 1
 
 [node name="Ghoul3" parent="." unique_id=448227158 instance=ExtResource("5_71j4m")]
 position = Vector2(1018, 657)
+collision_mask = 1
