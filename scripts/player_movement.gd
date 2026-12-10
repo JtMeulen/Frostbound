@@ -10,7 +10,7 @@ var facing := Vector2.DOWN;
 var isAttacking := false;
 
 func _ready() -> void:
-	$Visual/SwordHitBox.body_entered.connect(_on_sword_hit);
+	$Visual/SwordHitBox.area_entered.connect(_on_sword_hit);
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("left","right","up","down");
@@ -31,8 +31,9 @@ func _physics_process(_delta: float) -> void:
 	if not isAttacking:
 		anim.play("walk" if velocity != Vector2.ZERO else "idle");
 		
-func _on_sword_hit(body: Node):
-	if body == self: return
-	if body.has_method("take_damage"):
+func _on_sword_hit(area: Area2D):
+	var parent := area.get_parent();
+
+	if parent.has_method("take_damage"):
 		# TODO: pass damage argument from sword stats
-		body.take_damage(1)
+		parent.take_damage(1)

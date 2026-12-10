@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bn4bgi84lkr41"]
+
+[ext_resource type="Script" uid="uid://b72snehtcucrd" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Texture2D" uid="uid://b2ql38fumijmi" path="res://assets/enemies/shadow.png" id="2_md0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
+size = Vector2(112.5, 39.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxoco"]
+size = Vector2(204, 186)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1592554846]
+collision_layer = 4
+script = ExtResource("1_7p1mj")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1528247900]
+texture = ExtResource("2_md0e3")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1820700125]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1962016400]
+position = Vector2(0.75, 77.25)
+shape = SubResource("RectangleShape2D_s6ry7")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=770384859]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1490689319]
+position = Vector2(-1, 6)
+shape = SubResource("RectangleShape2D_cxoco")

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cai5s0garrq8l"]
+
+[ext_resource type="PackedScene" uid="uid://bn4bgi84lkr41" path="res://scenes/enemy.tscn" id="1_jdvld"]
+[ext_resource type="Texture2D" uid="uid://d3jfkgyoccigt" path="res://assets/enemies/ghoul.png" id="2_v81jn"]
+[ext_resource type="Texture2D" uid="uid://br3iv281rkidy" path="res://assets/enemies/ghoul_hurt.png" id="3_fxkcu"]
+[ext_resource type="Texture2D" uid="uid://crl252vmdosyw" path="res://assets/enemies/ghoul_attack.png" id="4_0rs5k"]
+[ext_resource type="Texture2D" uid="uid://bdnife6w1001b" path="res://assets/enemies/ghoul_windup.png" id="5_bwnnb"]
+
+[node name="Ghoul" unique_id=1592554846 instance=ExtResource("1_jdvld")]
+idle_tex = ExtResource("2_v81jn")
+hurt_tex = ExtResource("3_fxkcu")
+attack_tex = ExtResource("4_0rs5k")
+windup_tex = ExtResource("5_bwnnb")
