@@ -11,6 +11,8 @@ size = Vector2(204, 186)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1592554846]
 collision_layer = 4
+collision_mask = 5
+motion_mode = 1
 script = ExtResource("1_7p1mj")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1528247900]
@@ -22,7 +24,7 @@ texture = ExtResource("2_md0e3")
 position = Vector2(0.75, 77.25)
 shape = SubResource("RectangleShape2D_s6ry7")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=770384859]
+[node name="HurtBox" type="Area2D" parent="." unique_id=770384859 groups=["enemy"]]
 collision_layer = 16
 collision_mask = 0
 

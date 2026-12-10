@@ -18,6 +18,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide();
 
 	if direction != Vector2.ZERO:
+		# TODO: do we need this?
 		facing = direction;
 	if velocity.x != 0.0:
 		visual.scale.x = base_scale * signf(velocity.x);

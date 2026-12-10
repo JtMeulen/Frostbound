@@ -269,7 +269,7 @@ _data = {
 &"walk": SubResource("Animation_d2wvv")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1888285931]
+[node name="Player" type="CharacterBody2D" unique_id=1888285931 groups=["player"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_smehm")
