@@ -9,26 +9,40 @@ size = Vector2(112.5, 39.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cxoco"]
 size = Vector2(204, 186)
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1592554846]
-scale = Vector2(0.75, 0.75)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(157, 179)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1592554846 groups=["enemy"]]
 collision_layer = 4
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_7p1mj")
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=1528247900]
-texture = ExtResource("2_md0e3")
-
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1820700125]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1962016400]
 position = Vector2(0.75, 77.25)
 shape = SubResource("RectangleShape2D_s6ry7")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=770384859 groups=["enemy"]]
+[node name="HurtBox" type="Area2D" parent="." unique_id=770384859]
 collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1490689319]
 position = Vector2(-1, 6)
 shape = SubResource("RectangleShape2D_cxoco")
+
+[node name="Visual" type="Node2D" parent="." unique_id=699714532]
+
+[node name="Sprite" type="Sprite2D" parent="Visual" unique_id=1820700125]
+
+[node name="Shadow" type="Sprite2D" parent="Visual" unique_id=1528247900]
+texture = ExtResource("2_md0e3")
+
+[node name="AttackHitBox" type="Area2D" parent="Visual" unique_id=2048609201]
+collision_layer = 64
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/AttackHitBox" unique_id=1985546242]
+position = Vector2(100.5, 0.4999981)
+shape = SubResource("RectangleShape2D_md0e3")
+disabled = true
+debug_color = Color(0.8815227, 0.17720652, 0.70761025, 0.41960785)

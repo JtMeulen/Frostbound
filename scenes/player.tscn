@@ -12,6 +12,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
 size = Vector2(137.33334, 170.66669)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxoco"]
+size = Vector2(86, 110)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s6ry7"]
 radius = 15.0
 height = 70.0
@@ -316,6 +319,14 @@ collision_mask = 16
 position = Vector2(122, -81.333336)
 shape = SubResource("RectangleShape2D_s6ry7")
 disabled = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=444576524]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=339502154]
+position = Vector2(0, -69)
+shape = SubResource("RectangleShape2D_cxoco")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108972095]
 position = Vector2(1, -12)

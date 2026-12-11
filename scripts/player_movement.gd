@@ -38,3 +38,6 @@ func _on_sword_hit(area: Area2D):
 	if parent.has_method("take_damage"):
 		# TODO: pass damage argument from sword stats
 		parent.take_damage(1)
+
+func take_damage(amount: int) -> void:
+	print("hit")

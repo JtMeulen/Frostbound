@@ -13,8 +13,12 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, HURT, DEAD };
 @export var attack_tex: Texture2D; 
 @export var windup_tex: Texture2D; 
 
-@onready var sprite: Sprite2D = $Sprite;
-@onready var base_scale := absf(sprite.scale.x);
+@onready var sprite: Sprite2D = $Visual/Sprite;
+@onready var visual: Node2D = $Visual;
+@onready var attack_hitbox: Area2D = $Visual/AttackHitBox;
+@onready var attack_hitbox_shape: CollisionShape2D = $Visual/AttackHitBox/CollisionShape2D;
+
+@onready var base_scale := absf(visual.scale.x);
 @onready var player := get_tree().get_first_node_in_group("player");
 
 var hp := max_hp;
@@ -22,6 +26,8 @@ var state = State.IDLE;
 
 func _ready() -> void:
 	sprite.texture = idle_tex;
+	attack_hitbox_shape.disabled = true;
+	attack_hitbox.area_entered.connect(_on_attack_hit);
 
 func _physics_process(_delta: float) -> void:
 	if player == null: return
@@ -44,20 +50,24 @@ func _attack() -> void:
 	state = State.WINDUP;
 	sprite.texture = windup_tex;
 	await get_tree().create_timer(windup_time).timeout;
-	if state == State.DEAD: return;
-	state = State.ATTACK; 
+	if state != State.WINDUP: return;
+
+	state = State.ATTACK;
+	attack_hitbox_shape.set_deferred("disabled", false);
 	sprite.texture = attack_tex;
 	await get_tree().create_timer(0.2).timeout;
-	if state == State.DEAD: return;
-	sprite.texture = idle_tex;
+	attack_hitbox_shape.set_deferred("disabled", true);
+	if state != State.ATTACK: return;
+
 	state = State.IDLE;
+	sprite.texture = idle_tex;
 	
 func _chase(to_player: Vector2) -> void:
 	state = State.CHASE;
 	velocity = to_player.normalized() * speed;
 	move_and_slide();
 	if velocity.x != 0.0:
-		sprite.scale.x = base_scale * signf(velocity.x);
+		visual.scale.x = base_scale * signf(velocity.x);
 
 func take_damage(amount: int) -> void:
 	state = State.HURT;
@@ -69,6 +79,18 @@ func take_damage(amount: int) -> void:
 		queue_free()
 		return;
 
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4).timeout;
+	if state != State.HURT: return;
+
 	sprite.texture = idle_tex;
 	state = State.IDLE;
+
+func _on_attack_hit(area: Area2D) -> void:
+	# Make sure the attack is only triggered once
+	attack_hitbox_shape.set_deferred("disabled", true);
+	
+	var parent := area.get_parent();
+	
+	if parent.has_method("take_damage"):
+		# TODO: pass damage argument from sword stats
+		parent.take_damage(1)
