@@ -8,10 +8,10 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, HURT, DEAD };
 @export var attack_range := 90;
 @export var windup_time := 1;
 @export var damage := 3;
-@export var idle_tex: Texture2D; 
-@export var hurt_tex: Texture2D; 
-@export var attack_tex: Texture2D; 
-@export var windup_tex: Texture2D; 
+@export var idle_tex: Texture2D;
+@export var hurt_tex: Texture2D;
+@export var attack_tex: Texture2D;
+@export var windup_tex: Texture2D;
 
 @onready var sprite: Sprite2D = $Visual/Sprite;
 @onready var visual: Node2D = $Visual;
@@ -61,7 +61,7 @@ func _attack() -> void:
 
 	state = State.IDLE;
 	sprite.texture = idle_tex;
-	
+
 func _chase(to_player: Vector2) -> void:
 	state = State.CHASE;
 	velocity = to_player.normalized() * speed;
@@ -73,7 +73,7 @@ func take_damage(amount: int) -> void:
 	state = State.HURT;
 	sprite.texture = hurt_tex;
 	hp -= amount;
-	
+
 	if hp <= 0:
 		state = State.DEAD;
 		queue_free()
@@ -88,9 +88,8 @@ func take_damage(amount: int) -> void:
 func _on_attack_hit(area: Area2D) -> void:
 	# Make sure the attack is only triggered once
 	attack_hitbox_shape.set_deferred("disabled", true);
-	
+
 	var parent := area.get_parent();
-	
+
 	if parent.has_method("take_damage"):
-		# TODO: pass damage argument from sword stats
-		parent.take_damage(1)
+		parent.take_damage(damage)
