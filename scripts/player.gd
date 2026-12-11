@@ -1,7 +1,7 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
 @export var speed := 300.0;
-@export var base_hp := 100;
+@export var max_hp := 100;
 @export var hit_color := Color(6.17, 0.0, 0.0);
 
 @onready var visual: Node2D = $Visual;
@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 signal hp_changed(old_value, new_value);
 
-var hp := base_hp;
+var hp := max_hp;
 var facing := Vector2.DOWN;
 var isAttacking := false;
 var isInvulnerable := false;
