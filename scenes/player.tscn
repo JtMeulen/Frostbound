@@ -93,6 +93,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [true, true]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visual/Cape:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.050614547]
+}
 
 [sub_resource type="Animation" id="Animation_y4r1p"]
 resource_name = "attack"
@@ -184,7 +196,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(1, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.33161255787892263, 0.34906584]
+"values": [0.2373647782712292, 0.34906584]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -209,6 +221,18 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, -90)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual/Cape:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.050614547, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_d2wvv"]
@@ -263,6 +287,30 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(-14, -90), Vector2(0, -90), Vector2(14, -104), Vector2(0, -90)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual/Sword:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3708452, 0.66),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.39095375, 0.3036873]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual/Cape:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.28526554, 0.47476333, 0.66),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.05235987755982989, -0.0052359877, 0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_y4r1p"]
 _data = {
@@ -286,6 +334,7 @@ texture = ExtResource("1_1jxqw")
 
 [node name="Cape" type="Sprite2D" parent="Visual" unique_id=1804345491]
 position = Vector2(0, -90)
+rotation = -0.050614547
 texture = ExtResource("2_dw050")
 
 [node name="FootBack" type="Sprite2D" parent="Visual" unique_id=2025822537]
