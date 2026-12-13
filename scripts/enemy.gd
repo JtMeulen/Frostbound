@@ -38,16 +38,21 @@ func _physics_process(_delta: float) -> void:
 	var dist = to_player.length()
 
 	if dist <= attack_range:
-		_attack();
+		_attack(to_player);
 	elif dist < chase_range:
 		_chase(to_player);
 	else:
 		state = State.IDLE;
+		
+func _face_player(to_player: Vector2) -> void:
+	if absf(to_player.x) > 1.0:
+		visual.scale.x = base_scale * signf(to_player.x)
 
 #TODO: state HURT should cancel the attack
 #TODO: add cooldown after attack
-func _attack() -> void:
+func _attack(to_player: Vector2) -> void:
 	state = State.WINDUP;
+	_face_player(to_player);
 	sprite.texture = windup_tex;
 	await get_tree().create_timer(windup_time).timeout;
 	if state != State.WINDUP: return;
@@ -64,10 +69,9 @@ func _attack() -> void:
 
 func _chase(to_player: Vector2) -> void:
 	state = State.CHASE;
+	_face_player(to_player)
 	velocity = to_player.normalized() * speed;
 	move_and_slide();
-	if velocity.x != 0.0:
-		visual.scale.x = base_scale * signf(velocity.x);
 
 func take_damage(amount: int) -> void:
 	state = State.HURT;
