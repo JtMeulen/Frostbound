@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dp0b7pjp10bga"]
+
+[ext_resource type="Script" uid="uid://de3qclmwvx266" path="res://scripts/game_over.gd" id="1_xeevv"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1917840575]
+script = ExtResource("1_xeevv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1559220946]
+offset_left = -7.0
+offset_top = -11.0
+offset_right = 1289.0
+offset_bottom = 728.0
+color = Color(0, 0, 0, 0.7411765)
+
+[node name="Restart Button" type="Button" parent="." unique_id=1969621849]
+offset_left = 535.0
+offset_top = 260.0
+offset_right = 739.0
+offset_bottom = 323.0
+text = "restart"
+
+[node name="Quit Button" type="Button" parent="." unique_id=1236567079]
+offset_left = 535.0
+offset_top = 349.0
+offset_right = 739.0
+offset_bottom = 412.0
+text = "Quit"

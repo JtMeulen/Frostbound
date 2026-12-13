@@ -58,6 +58,10 @@ func take_damage(amount: int) -> void:
 	var old_hp = hp;
 	hp -= amount;
 	hp_changed.emit(old_hp, hp);
+	
+	if hp <= 0:
+		Game.game_over();
+		return;
 
 	await get_tree().create_timer(1).timeout;
 	isInvulnerable = false;
