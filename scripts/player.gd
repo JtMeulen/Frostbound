@@ -7,10 +7,10 @@ class_name Player extends CharacterBody2D
 @onready var visual: Node2D = $Visual;
 @onready var base_scale := absf(visual.scale.x);
 @onready var anim: AnimationPlayer = $AnimationPlayer;
+@onready var hp := max_hp;
 
-signal hp_changed(old_value, new_value);
+signal hp_changed( new_value);
 
-var hp := max_hp;
 var facing := Vector2.DOWN;
 var isAttacking := false;
 var isInvulnerable := false;
@@ -54,10 +54,8 @@ func take_damage(amount: int) -> void:
 	tw.tween_property(visual, "modulate", hit_color, 0.05);
 	tw.tween_property(visual, "modulate", Color(1.0, 1.0, 1.0), 0.4)
 
-	# handle hp change and emit to UI
-	var old_hp = hp;
 	hp -= amount;
-	hp_changed.emit(old_hp, hp);
+	hp_changed.emit(hp);
 	
 	if hp <= 0:
 		Game.game_over();
