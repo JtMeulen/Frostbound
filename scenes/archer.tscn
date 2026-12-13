@@ -8,9 +8,10 @@
 
 [node name="Archer" unique_id=1592554846 instance=ExtResource("1_ejvcm")]
 speed = 0.0
-chase_range = 0
-attack_range = 500
-windup_time = 2
+max_hp = 2
+chase_range = 0.0
+attack_range = 500.0
+windup_time = 0.5
 damage = 8
 idle_tex = ExtResource("2_c85qa")
 hurt_tex = ExtResource("3_vlvv2")

@@ -4,9 +4,10 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, HURT, DEAD };
 
 @export var speed := 130.0;
 @export var max_hp := 3;
-@export var chase_range := 600;
-@export var attack_range := 90;
-@export var windup_time := 1;
+@export var chase_range := 600.0;
+@export var attack_range := 90.0;
+@export var windup_time := 1.0;
+@export var attack_cooldown := 1.5;
 @export var damage := 3;
 @export var idle_tex: Texture2D;
 @export var hurt_tex: Texture2D;
@@ -23,14 +24,18 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, HURT, DEAD };
 
 var hp := max_hp;
 var state = State.IDLE;
+var cooldown_left := 0.0;
 
 func _ready() -> void:
 	sprite.texture = idle_tex;
 	attack_hitbox_shape.disabled = true;
 	attack_hitbox.area_entered.connect(_on_attack_hit);
 
-func _physics_process(_delta: float) -> void:
-	if player == null: return
+func _physics_process(delta: float) -> void:
+	if player == null: return;
+
+	cooldown_left = maxf(cooldown_left - delta, 0.0);
+
 	if state in [State.WINDUP, State.ATTACK, State.HURT, State.DEAD]:
 		return  # busy, don't decide anything new
 
@@ -48,9 +53,9 @@ func _face_player(to_player: Vector2) -> void:
 	if absf(to_player.x) > 1.0:
 		visual.scale.x = base_scale * signf(to_player.x)
 
-#TODO: state HURT should cancel the attack
-#TODO: add cooldown after attack
 func _attack(to_player: Vector2) -> void:
+	if cooldown_left > 0.0: return;
+
 	state = State.WINDUP;
 	_face_player(to_player);
 	sprite.texture = windup_tex;
@@ -66,6 +71,7 @@ func _attack(to_player: Vector2) -> void:
 
 	state = State.IDLE;
 	sprite.texture = idle_tex;
+	cooldown_left = attack_cooldown;
 
 func _chase(to_player: Vector2) -> void:
 	state = State.CHASE;
