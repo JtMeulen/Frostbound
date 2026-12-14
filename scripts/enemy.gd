@@ -63,7 +63,7 @@ func _attack(to_player: Vector2) -> void:
 	if state != State.WINDUP: return;
 
 	state = State.ATTACK;
-	attack_hitbox_shape.set_deferred("disabled", false);
+	_perform_attack()
 	sprite.texture = attack_tex;
 	await get_tree().create_timer(0.2).timeout;
 	attack_hitbox_shape.set_deferred("disabled", true);
@@ -72,6 +72,11 @@ func _attack(to_player: Vector2) -> void:
 	state = State.IDLE;
 	sprite.texture = idle_tex;
 	cooldown_left = attack_cooldown;
+	
+# A overrideable hook to have sub scripts override it with own attack logic 
+# (like instantiate an arrow)
+func _perform_attack() -> void:
+	attack_hitbox_shape.set_deferred("disabled", false);
 
 func _chase(to_player: Vector2) -> void:
 	state = State.CHASE;

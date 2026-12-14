@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://c5xypa7aqa14l"]
 
 [ext_resource type="PackedScene" uid="uid://bn4bgi84lkr41" path="res://scenes/enemies/enemy.tscn" id="1_ejvcm"]
+[ext_resource type="Script" uid="uid://34lfa554mdj5" path="res://archer.gd" id="2_10vut"]
 [ext_resource type="Texture2D" uid="uid://bmtfuugnekgii" path="res://assets/enemies/zealot_archer.png" id="2_c85qa"]
+[ext_resource type="PackedScene" uid="uid://cmr30nijr3yu0" path="res://scenes/enemy_projectile.tscn" id="3_6wka2"]
 [ext_resource type="Texture2D" uid="uid://dg77qwi4mmt7f" path="res://assets/enemies/zealot_archer_hurt.png" id="3_vlvv2"]
+[ext_resource type="Texture2D" uid="uid://c86mitjrw7l62" path="res://assets/projectiles/arrow.png" id="4_6wka2"]
 [ext_resource type="Texture2D" uid="uid://bah56l7xgero7" path="res://assets/enemies/zealot_archer_attack.png" id="4_d71b8"]
 [ext_resource type="Texture2D" uid="uid://cb2auhb5vq4x" path="res://assets/enemies/zealot_archer_windup.png" id="5_mak8i"]
 
 [node name="Archer" unique_id=1592554846 instance=ExtResource("1_ejvcm")]
+script = ExtResource("2_10vut")
+projectile_scene = ExtResource("3_6wka2")
+arrow_tex = ExtResource("4_6wka2")
+arrow_speed = 1000.0
 speed = 0.0
 max_hp = 2
 chase_range = 0.0
@@ -17,3 +24,6 @@ idle_tex = ExtResource("2_c85qa")
 hurt_tex = ExtResource("3_vlvv2")
 attack_tex = ExtResource("4_d71b8")
 windup_tex = ExtResource("5_mak8i")
+
+[node name="ArrowSpawnPoint" type="Marker2D" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="3" unique_id=1476038204]
+position = Vector2(78.666664, 22.666668)

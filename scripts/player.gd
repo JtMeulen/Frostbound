@@ -8,6 +8,7 @@ class_name Player extends CharacterBody2D
 @onready var base_scale := absf(visual.scale.x);
 @onready var anim: AnimationPlayer = $AnimationPlayer;
 @onready var hp := max_hp;
+@onready var aim_point: Marker2D = $Visual/Aimpoint
 
 signal hp_changed( new_value);
 
@@ -63,3 +64,6 @@ func take_damage(amount: int) -> void:
 
 	await get_tree().create_timer(1).timeout;
 	isInvulnerable = false;
+
+func get_aim_position() -> Vector2:
+	return aim_point.global_position

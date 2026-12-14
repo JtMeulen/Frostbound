@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmr30nijr3yu0"]
+
+[ext_resource type="Script" uid="uid://c3ccapue5qw1" path="res://scripts/enemy_projectile.gd" id="1_lofwd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
+size = Vector2(12, 4)
+
+[node name="Enemy_projectile" type="Area2D" unique_id=1004276939]
+collision_layer = 256
+collision_mask = 133
+script = ExtResource("1_lofwd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2052555321]
+shape = SubResource("RectangleShape2D_s6ry7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1442751039]
+scale = Vector2(0.3, 0.3)
