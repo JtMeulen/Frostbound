@@ -30,6 +30,8 @@ func _ready() -> void:
 	sprite.texture = idle_tex;
 	attack_hitbox_shape.disabled = true;
 	attack_hitbox.area_entered.connect(_on_attack_hit);
+	add_to_group("enemy");
+	
 
 func _physics_process(delta: float) -> void:
 	if player == null: return;
