@@ -1,71 +1,99 @@
 class_name Player extends CharacterBody2D
 
-@export var speed := 300.0;
-@export var max_hp := 100;
-@export var hit_color := Color(6.17, 0.0, 0.0);
-@export var grip_cooldown := 3.0;
+@export var speed := 300.0
+@export var max_hp := 100
+@export var hit_color := Color(6.17, 0.0, 0.0)
+@export var grip_cooldown := 3.0
 @export var grip_range := 800.0
 @export var grip_cone_degrees := 160.0
 
-@onready var visual: Node2D = $Visual;
-@onready var base_scale := absf(visual.scale.x);
-@onready var anim: AnimationPlayer = $AnimationPlayer;
-@onready var hp := max_hp;
+@onready var visual: Node2D = $Visual
+@onready var base_scale := absf(visual.scale.x)
+@onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var hp := max_hp
 @onready var aim_point: Marker2D = $Visual/Aimpoint
+@onready var grip_line: Line2D = $GripLine
+@onready var grip_point: Marker2D = $Visual/Grippoint
+@onready var sword_hitbox: Area2D = $Visual/SwordHitBox;
 
-signal hp_changed( new_value);
+signal hp_changed( new_value)
 
-var facing := Vector2.DOWN;
-var isAttacking := false;
-var isInvulnerable := false;
-var grip_cooldown_left := 0.0;
+var facing := Vector2.RIGHT
+var isAttacking := false
+var isInvulnerable := false
+var grip_cooldown_left := 0.0
+var grip_enemy: Node2D
 
 func _ready() -> void:
-	$Visual/SwordHitBox.area_entered.connect(_on_sword_hit);
+	sword_hitbox.area_entered.connect(_on_sword_hit)
+	grip_line.visible = false
 
 func _physics_process(delta: float) -> void:
-	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0);
-	var direction := Input.get_vector("left","right","up","down");
-	velocity = direction * speed;
-	move_and_slide();
+	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)
+	var direction := Input.get_vector("left","right","up","down")
+	velocity = direction * speed
+	move_and_slide()
 
 	if direction != Vector2.ZERO:
-		facing = direction;
+		facing = direction
 	if velocity.x != 0.0:
-		visual.scale.x = base_scale * signf(velocity.x);
+		visual.scale.x = base_scale * signf(velocity.x)
 
 	if Input.is_action_just_pressed("attack") && !isAttacking:
-		isAttacking = true;
-		anim.play("attack");
-		await anim.animation_finished;
-		isAttacking = false;
+		isAttacking = true
+		anim.play("attack")
+		await anim.animation_finished
+		isAttacking = false
 
 	if Input.is_action_just_pressed("grip"):
-		_grip_closest_enemy();
-
+		_grip_closest_enemy()
+	
+	if is_instance_valid(grip_enemy):
+		grip_line.set_point_position(0, to_local(aim_point.global_position))
+		grip_line.set_point_position(1, to_local(grip_enemy.global_position))
+	
 	if !isAttacking:
-		anim.play("walk" if velocity != Vector2.ZERO else "idle");
+		anim.play("walk" if velocity != Vector2.ZERO else "idle")
 
 func _on_sword_hit(area: Area2D):
-	var parent := area.get_parent();
+	var parent := area.get_parent()
 
 	if parent.has_method("take_damage"):
 		# TODO: pass damage argument from sword stats
 		parent.take_damage(1)
 
 func _grip_closest_enemy() -> void:
-	if grip_cooldown_left != 0.0: return
+	if grip_cooldown_left != 0.0 || is_instance_valid(grip_enemy): return
 	# get enemies and filter only in front of player, and within distance
 	var enemies := get_tree().get_nodes_in_group("enemy").filter(_filter_in_cone_range)
 	if enemies.is_empty():
 		# TODO: show message
-		print("no enemies found");
+		print("no enemies found")
 	else:
 		enemies.sort_custom(_sort_on_distance)
-		grip_cooldown_left = grip_cooldown;
-		# TODO: do the grip
-		print("grip: ", enemies[0])
+		grip_enemy = enemies[0]
+		# Draw the lines, then let the _physics_process handle the updates
+		grip_line.add_point(to_local(aim_point.global_position), 0)
+		grip_line.add_point(to_local(grip_enemy.global_position), 1)
+		grip_line.visible = true
 		
+		# The enemy script is in control of actually moving the asset
+		# TODO: if player moves, it is not in front anymore, 
+		# it is only in this initial global_position
+		grip_enemy.grip_to_player(grip_point.global_position)
+		
+		# The line is visible for .3 seconds and the last .1 it fades out
+		await get_tree().create_timer(0.2).timeout
+		var tw := create_tween()
+		tw.tween_property(grip_line, "modulate:a", 0, .1)
+		await tw.finished
+
+		# reset the grip state
+		grip_enemy = null
+		grip_line.visible = false
+		grip_line.modulate.a = 1
+		grip_line.clear_points()
+		grip_cooldown_left = grip_cooldown
 
 # AI function, too complex math
 func _sort_on_distance(a: Node2D, b: Node2D) -> bool:
@@ -87,23 +115,23 @@ func _filter_in_cone_range(enemy: Node2D) -> bool:
 	return facing.dot(to_enemy.normalized()) >= cos_half
 
 func take_damage(amount: int) -> void:
-	if isInvulnerable: return;
+	if isInvulnerable: return
 
-	isInvulnerable = true;
+	isInvulnerable = true
 	# flash to a set color and fade back
-	var tw := create_tween();
-	tw.tween_property(visual, "modulate", hit_color, 0.05);
+	var tw := create_tween()
+	tw.tween_property(visual, "modulate", hit_color, 0.05)
 	tw.tween_property(visual, "modulate", Color(1.0, 1.0, 1.0), 0.4)
 
-	hp -= amount;
-	hp_changed.emit(hp);
+	hp -= amount
+	hp_changed.emit(hp)
 	
 	if hp <= 0:
-		Game.game_over();
-		return;
+		Game.game_over()
+		return
 
-	await get_tree().create_timer(1).timeout;
-	isInvulnerable = false;
+	await get_tree().create_timer(1).timeout
+	isInvulnerable = false
 
 func get_aim_position() -> Vector2:
 	return aim_point.global_position

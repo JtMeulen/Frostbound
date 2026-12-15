@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://88c1awu55y6" path="res://assets/knight_parts/body.png" id="5_nvl01"]
 [ext_resource type="Texture2D" uid="uid://c4b8irh30d2jr" path="res://assets/knight_parts/head.png" id="6_ivps1"]
 [ext_resource type="Texture2D" uid="uid://hbporf0jb6ci" path="res://assets/knight_parts/sword.png" id="7_urp6f"]
+[ext_resource type="Texture2D" uid="uid://b461mc166mo63" path="res://assets/projectiles/grip_chain.png" id="9_ur7pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
 size = Vector2(137.33334, 170.66669)
@@ -372,6 +373,9 @@ disabled = true
 [node name="Aimpoint" type="Marker2D" parent="Visual" unique_id=213179620]
 position = Vector2(0, -68)
 
+[node name="Grippoint" type="Marker2D" parent="Visual" unique_id=1554487800]
+position = Vector2(170.66672, -86.66672)
+
 [node name="Hurtbox" type="Area2D" parent="." unique_id=444576524]
 collision_layer = 128
 collision_mask = 0
@@ -380,7 +384,14 @@ collision_mask = 0
 position = Vector2(0, -69)
 shape = SubResource("RectangleShape2D_cxoco")
 
-[node name="Grip" type="Line2D" parent="." unique_id=569725235]
+[node name="GripLine" type="Line2D" parent="." unique_id=569725235]
+z_index = 1
+texture_repeat = 2
+position = Vector2(-6, 0)
+points = PackedVector2Array(6, -51)
+width = 30.0
+texture = ExtResource("9_ur7pv")
+texture_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108972095]
 position = Vector2(1, -12)

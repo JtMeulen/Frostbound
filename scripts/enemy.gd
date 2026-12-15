@@ -1,6 +1,6 @@
 class_name Enemy extends CharacterBody2D;
 
-enum State { IDLE, CHASE, WINDUP, ATTACK, HURT, DEAD };
+enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD };
 
 @export var speed := 130.0;
 @export var max_hp := 3;
@@ -31,14 +31,13 @@ func _ready() -> void:
 	attack_hitbox_shape.disabled = true;
 	attack_hitbox.area_entered.connect(_on_attack_hit);
 	add_to_group("enemy");
-	
 
 func _physics_process(delta: float) -> void:
 	if player == null: return;
 
 	cooldown_left = maxf(cooldown_left - delta, 0.0);
 
-	if state in [State.WINDUP, State.ATTACK, State.HURT, State.DEAD]:
+	if state in [State.WINDUP, State.ATTACK, State.HURT, State.DEAD, State.PULLED]:
 		return  # busy, don't decide anything new
 
 	var to_player: Vector2 = player.global_position - global_position;
@@ -110,3 +109,12 @@ func _on_attack_hit(area: Area2D) -> void:
 
 	if parent.has_method("take_damage"):
 		parent.take_damage(damage)
+
+func grip_to_player(destination: Vector2) -> void:
+	state = State.PULLED
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", destination, .25).set_ease(Tween.EASE_IN)
+	await tw.finished
+	await get_tree().create_timer(1).timeout # TODO: this is the stun time, make export
+	if state != State.DEAD:
+		state = State.IDLE

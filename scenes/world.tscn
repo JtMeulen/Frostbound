@@ -57,6 +57,12 @@ position = Vector2(674, 779)
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("3_71j4m")]
 position = Vector2(709, 357)
+speed = 300.0
+max_hp = 100
+hit_color = Color(6.17, 0, 0, 1)
+grip_cooldown = 3.0
+grip_range = 800.0
+grip_cone_degrees = 160.0
 
 [node name="Archer" parent="." unique_id=1013600755 instance=ExtResource("7_i7141")]
 position = Vector2(1307, 275)
