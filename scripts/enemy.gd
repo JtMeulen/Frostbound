@@ -88,8 +88,7 @@ func _chase(to_player: Vector2) -> void:
 	move_and_slide()
 
 func take_damage(amount: int, is_crit := false) -> void:
-	print("damage: ", amount, ". Crit :", is_crit)
-	print(hp)
+	TimeManager.hit_freeze()
 	state = State.HURT
 	sprite.texture = hurt_tex
 	hp -= amount
