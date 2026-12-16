@@ -7,8 +7,14 @@
 [ext_resource type="Texture2D" uid="uid://bdnife6w1001b" path="res://assets/enemies/ghoul_windup.png" id="5_bwnnb"]
 
 [node name="Ghoul" unique_id=1592554846 instance=ExtResource("1_jdvld")]
+speed = null
+max_hp = 25
+chase_range = null
+attack_range = null
 windup_time = 0.8
 attack_cooldown = 1.0
+min_damage = 10
+max_damage = 15
 idle_tex = ExtResource("2_v81jn")
 hurt_tex = ExtResource("3_fxkcu")
 attack_tex = ExtResource("4_0rs5k")

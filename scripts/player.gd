@@ -7,6 +7,9 @@ class_name Player extends CharacterBody2D
 @export var grip_range := 800.0
 @export var grip_cone_degrees := 160.0
 @export var grip_rune: PackedScene;
+@export var min_damage := 5
+@export var max_damage := 10
+@export var crit_chance := 15
 
 @onready var visual: Node2D = $Visual
 @onready var base_scale := absf(visual.scale.x)
@@ -19,7 +22,7 @@ class_name Player extends CharacterBody2D
 @onready var sword_hitbox: Area2D = $Visual/SwordHitBox;
 @onready var grip_raycast: RayCast2D = $GripRayCast
 
-signal hp_changed( new_value)
+signal hp_changed(new_value)
 
 var facing := Vector2.RIGHT
 var isAttacking := false
@@ -58,11 +61,11 @@ func _physics_process(delta: float) -> void:
 		anim.play("walk" if velocity != Vector2.ZERO else "idle")
 
 func _on_sword_hit(area: Area2D):
+	var damage := randi_range(min_damage, max_damage)
+	var is_crit := randf() * 100 < crit_chance
 	var parent := area.get_parent()
-
 	if parent.has_method("take_damage"):
-		# TODO: pass damage argument from sword stats
-		parent.take_damage(1)
+		parent.take_damage(damage * 2 if is_crit else damage, is_crit)
 
 func _grip_closest_enemy() -> void:
 	if grip_cooldown_left != 0.0 || is_instance_valid(grip_enemy): return
@@ -153,6 +156,7 @@ func _has_line_of_sight(enemy: Node2D) -> bool:
 
 func take_damage(amount: int) -> void:
 	if isInvulnerable: return
+	print("recieved damage: ", amount)
 
 	isInvulnerable = true
 	# flash to a set color and fade back

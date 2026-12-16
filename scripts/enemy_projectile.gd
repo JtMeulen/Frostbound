@@ -4,7 +4,8 @@ class_name Projectile extends Area2D
 # also set <projectile_scene>.global_position = global_position
 var direction := Vector2.RIGHT
 var speed := 800.0
-var damage := 1
+var min_damage := 1
+var max_damage := 2
 var texture: Texture2D
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -24,6 +25,7 @@ func _process(delta: float) -> void:
 
 func _on_area_hit(area: Area2D) -> void:
 	var parent := area.get_parent()
+	var damage := randi_range(min_damage, max_damage)
 	if parent.has_method("take_damage"):
 		parent.take_damage(damage)
 	queue_free()

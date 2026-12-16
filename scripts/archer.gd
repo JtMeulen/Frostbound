@@ -9,7 +9,8 @@ func _perform_attack() -> void:
 	var p: Projectile = projectile_scene.instantiate()
 	p.global_position = arrow_spawn_point.global_position
 	p.direction = (player.get_aim_position() - arrow_spawn_point.global_position).normalized()
-	p.damage = damage
+	p.min_damage = min_damage
+	p.max_damage = max_damage
 	p.texture = arrow_tex
 	p.speed = arrow_speed
 	get_parent().add_child(p)
