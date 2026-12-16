@@ -1,6 +1,6 @@
 extends Node
 
-@onready var game_over_screen: CanvasLayer = preload("res://scenes/game_over.tscn").instantiate();
+@onready var game_over_screen: CanvasLayer = preload("res://scenes/hud/game_over.tscn").instantiate();
 # TODO add pause screen here too
 
 func _ready() -> void:

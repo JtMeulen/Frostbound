@@ -398,7 +398,7 @@ position = Vector2(1, -12)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_s6ry7")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=215010835]
+[node name="Camera" type="Camera2D" parent="." unique_id=215010835]
 position_smoothing_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=832077241]
