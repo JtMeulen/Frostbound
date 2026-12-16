@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b16q4tou8r72u"
-path="res://.godot/imported/banner.png-e8b3d8be06323e65b67c31a9ae0235ff.ctex"
+uid="uid://dakjtn0u40hyq"
+path="res://.godot/imported/runeforge.png-13a8abe10060947819ed065bb80ddefd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/banner.png"
-dest_files=["res://.godot/imported/banner.png-e8b3d8be06323e65b67c31a9ae0235ff.ctex"]
+source_file="res://assets/map_props/runeforge.png"
+dest_files=["res://.godot/imported/runeforge.png-13a8abe10060947819ed065bb80ddefd.ctex"]
 
 [params]
 

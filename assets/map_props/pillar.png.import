@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4g14k4gc8tlb"
-path="res://.godot/imported/gate.png-7e85605bd4d143f0400f15c41878b8fd.ctex"
+uid="uid://1uelqx6v7pem"
+path="res://.godot/imported/pillar.png-28528624c06fe4953ee8342f485b5fd2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/gate.png"
-dest_files=["res://.godot/imported/gate.png-7e85605bd4d143f0400f15c41878b8fd.ctex"]
+source_file="res://assets/map_props/pillar.png"
+dest_files=["res://.godot/imported/pillar.png-28528624c06fe4953ee8342f485b5fd2.ctex"]
 
 [params]
 

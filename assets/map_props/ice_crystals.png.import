@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy07msbu2qofl"
-path="res://.godot/imported/wall.png-67c834b0bdf29086499212ebaddc0116.ctex"
+uid="uid://vey0vpmkanip"
+path="res://.godot/imported/ice_crystals.png-5f5610c5b8fcdb77855eb22541392ab5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/wall.png"
-dest_files=["res://.godot/imported/wall.png-67c834b0bdf29086499212ebaddc0116.ctex"]
+source_file="res://assets/map_props/ice_crystals.png"
+dest_files=["res://.godot/imported/ice_crystals.png-5f5610c5b8fcdb77855eb22541392ab5.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnq5p5k7ltov4"
-path="res://.godot/imported/floor_rune.png-ff9fa85c1221bfdfc9fd474a23e82e66.ctex"
+uid="uid://b16q4tou8r72u"
+path="res://.godot/imported/banner.png-f23fb4bb5013ab2e4c4f17699fa69e6b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/floor_rune.png"
-dest_files=["res://.godot/imported/floor_rune.png-ff9fa85c1221bfdfc9fd474a23e82e66.ctex"]
+source_file="res://assets/map_props/banner.png"
+dest_files=["res://.godot/imported/banner.png-f23fb4bb5013ab2e4c4f17699fa69e6b.ctex"]
 
 [params]
 

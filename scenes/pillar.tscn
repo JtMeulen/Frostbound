@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ddhuivtydj1px"]
 
-[ext_resource type="Texture2D" uid="uid://1uelqx6v7pem" path="res://assets/citadel_assets/pillar.png" id="1_fv82l"]
+[ext_resource type="Texture2D" uid="uid://1uelqx6v7pem" path="res://assets/map_props/pillar.png" id="1_fv82l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rqueh"]
 size = Vector2(83, 44)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byvdx42l5v55c"
-path="res://.godot/imported/ice_crystal.png-8df49814bf1fb21c84f4efc36d353443.ctex"
+uid="uid://bspl38i7tenv4"
+path="res://.godot/imported/weapon_rack.png-fe890a77d1f5ffdfd73587ab0b1ebb49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/ice_crystal.png"
-dest_files=["res://.godot/imported/ice_crystal.png-8df49814bf1fb21c84f4efc36d353443.ctex"]
+source_file="res://assets/map_props/weapon_rack.png"
+dest_files=["res://.godot/imported/weapon_rack.png-fe890a77d1f5ffdfd73587ab0b1ebb49.ctex"]
 
 [params]
 

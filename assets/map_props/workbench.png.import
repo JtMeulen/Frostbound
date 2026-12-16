@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0okb6es5ryb"
-path="res://.godot/imported/floor.png-1c6903aa9ff9aae50d1f9ece1869f918.ctex"
+uid="uid://dg0e0rnxmwgw"
+path="res://.godot/imported/workbench.png-7bfcaf27277ecd8965ace862b9d50977.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/floor.png"
-dest_files=["res://.godot/imported/floor.png-1c6903aa9ff9aae50d1f9ece1869f918.ctex"]
+source_file="res://assets/map_props/workbench.png"
+dest_files=["res://.godot/imported/workbench.png-7bfcaf27277ecd8965ace862b9d50977.ctex"]
 
 [params]
 

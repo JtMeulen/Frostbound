@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1uelqx6v7pem"
-path="res://.godot/imported/pillar.png-959110f404f96086881e7d36a3e49289.ctex"
+uid="uid://0okb6es5ryb"
+path="res://.godot/imported/floor.png-ef37cbd9a44cf6803a7b0a45c80ef1b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/pillar.png"
-dest_files=["res://.godot/imported/pillar.png-959110f404f96086881e7d36a3e49289.ctex"]
+source_file="res://assets/map_props/floor.png"
+dest_files=["res://.godot/imported/floor.png-ef37cbd9a44cf6803a7b0a45c80ef1b7.ctex"]
 
 [params]
 

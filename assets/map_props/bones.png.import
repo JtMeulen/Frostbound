@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c18uwhb5kn13q"
-path="res://.godot/imported/bones.png-c17b8198510ed73167fcceee2d88af14.ctex"
+path="res://.godot/imported/bones.png-5df7382678168c5f1f16d4b8b0427fa2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/bones.png"
-dest_files=["res://.godot/imported/bones.png-c17b8198510ed73167fcceee2d88af14.ctex"]
+source_file="res://assets/map_props/bones.png"
+dest_files=["res://.godot/imported/bones.png-5df7382678168c5f1f16d4b8b0427fa2.ctex"]
 
 [params]
 

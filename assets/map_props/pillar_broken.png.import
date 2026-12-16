@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5082bwncprp5"
-path="res://.godot/imported/chest.png-1aa9c3a0e58bf2228a1a2e043111e067.ctex"
+uid="uid://dytoeb322knag"
+path="res://.godot/imported/pillar_broken.png-fabaa06470ea5060afc0f85e74059a40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/citadel_assets/chest.png"
-dest_files=["res://.godot/imported/chest.png-1aa9c3a0e58bf2228a1a2e043111e067.ctex"]
+source_file="res://assets/map_props/pillar_broken.png"
+dest_files=["res://.godot/imported/pillar_broken.png-fabaa06470ea5060afc0f85e74059a40.ctex"]
 
 [params]
 
