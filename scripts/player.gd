@@ -17,6 +17,7 @@ class_name Player extends CharacterBody2D
 @onready var grip_point: Marker2D = $Visual/Grippoint
 @onready var grip_hand: Sprite2D = $GripHand;
 @onready var sword_hitbox: Area2D = $Visual/SwordHitBox;
+@onready var grip_raycast: RayCast2D = $GripRayCast
 
 signal hp_changed( new_value)
 
@@ -70,36 +71,42 @@ func _grip_closest_enemy() -> void:
 	if enemies.is_empty():
 		# TODO: show message
 		print("no enemies found")
-	else:
-		enemies.sort_custom(_sort_on_distance)
-		grip_enemy = enemies[0]
-		# Draw the lines, then let the _physics_process handle the updates
-		grip_line.add_point(to_local(aim_point.global_position), 0)
-		grip_line.add_point(to_local(grip_enemy.global_position), 1)
-		grip_line.visible = true
-		grip_hand.visible = true
-		
-		# The enemy script is in control of actually moving the asset
-		# TODO: if player moves, it is not in front anymore, 
-		# it is only in this initial global_position
-		grip_enemy.grip_to_player(grip_point.global_position)
-		_spawn_rune(grip_enemy.global_position)
-		
-		# The line is visible for .3 seconds and the last .1 it fades out
-		await get_tree().create_timer(0.2).timeout
-		var tw := create_tween()
-		tw.tween_property(grip_line, "modulate:a", 0, .1)
-		tw.tween_property(grip_hand, "modulate:a", 0, .1)
-		await tw.finished
+		return
+	
+	# sort and find if one is reachable without world collision
+	enemies.sort_custom(_sort_on_distance)
+	grip_enemy = _first_grip_reachable(enemies)
 
-		# reset the grip state
-		grip_enemy = null
-		grip_hand.visible = false
-		grip_line.visible = false
-		grip_hand.modulate.a = 1
-		grip_line.modulate.a = 1
-		grip_line.clear_points()
-		grip_cooldown_left = grip_cooldown
+	if grip_enemy == null:
+		print("no reachable enemies")
+		return
+	# Draw the lines, then let the _physics_process handle the updates
+	grip_line.add_point(to_local(aim_point.global_position), 0)
+	grip_line.add_point(to_local(grip_enemy.global_position), 1)
+	grip_line.visible = true
+	grip_hand.visible = true
+	
+	# The enemy script is in control of actually moving the asset
+	# TODO: if player moves, it is not in front anymore, 
+	# it is only in this initial global_position
+	grip_enemy.grip_to_player(grip_point.global_position)
+	_spawn_rune(grip_enemy.global_position)
+	
+	# The line is visible for .3 seconds and the last .1 it fades out
+	await get_tree().create_timer(0.2).timeout
+	var tw := create_tween()
+	tw.tween_property(grip_line, "modulate:a", 0, .1)
+	tw.tween_property(grip_hand, "modulate:a", 0, .1)
+	await tw.finished
+
+	# reset the grip state
+	grip_enemy = null
+	grip_hand.visible = false
+	grip_line.visible = false
+	grip_hand.modulate.a = 1
+	grip_line.modulate.a = 1
+	grip_line.clear_points()
+	grip_cooldown_left = grip_cooldown
 
 func _update_grip_visuals(start_pos: Vector2, end_pos: Vector2) -> void:
 	grip_line.set_point_position(0, to_local(start_pos))
@@ -130,6 +137,19 @@ func _filter_in_cone_range(enemy: Node2D) -> bool:
 	# 3. outside the cone
 	var cos_half := cos(deg_to_rad(grip_cone_degrees / 2.0))
 	return facing.dot(to_enemy.normalized()) >= cos_half
+	
+func _first_grip_reachable(enemies: Array) -> Node2D:
+	for enemy in enemies:
+		if _has_line_of_sight(enemy):
+			return enemy
+	return null
+
+func _has_line_of_sight(enemy: Node2D) -> bool:
+	grip_raycast.global_position = aim_point.global_position
+	# target_position is relative to the ray's own position
+	grip_raycast.target_position = grip_raycast.to_local(enemy.global_position)
+	grip_raycast.force_raycast_update()    # check right now, not next physics frame
+	return not grip_raycast.is_colliding()
 
 func take_damage(amount: int) -> void:
 	if isInvulnerable: return

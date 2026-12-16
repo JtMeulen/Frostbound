@@ -404,6 +404,9 @@ visible = false
 z_index = 1
 texture = ExtResource("10_y4r1p")
 
+[node name="GripRayCast" type="RayCast2D" parent="." unique_id=1615812261]
+enabled = false
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108972095]
 position = Vector2(1, -12)
 rotation = 1.5707964
