@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cxk685nvoegaw"]
+
+[ext_resource type="Texture2D" uid="uid://b16q4tou8r72u" path="res://assets/map_props/banner.png" id="1_ky3vd"]
+
+[node name="Banner" type="Sprite2D" unique_id=153699820]
+texture = ExtResource("1_ky3vd")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bpdcirpe0srko"]
+
+[ext_resource type="Texture2D" uid="uid://dytoeb322knag" path="res://assets/map_props/pillar_broken.png" id="1_rtq2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqueh"]
+size = Vector2(136, 64)
+
+[node name="PillarBroken" type="StaticBody2D" unique_id=1896377077]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1801474408]
+position = Vector2(-3, -115)
+texture = ExtResource("1_rtq2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=971684501]
+position = Vector2(-3, 4)
+shape = SubResource("RectangleShape2D_rqueh")

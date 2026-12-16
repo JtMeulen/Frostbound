@@ -5,8 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://bqnv6v2fpp350" path="res://assets/maps/castle_map.png" id="2_18ckx"]
 [ext_resource type="PackedScene" uid="uid://ddhuivtydj1px" path="res://scenes/environment/pillar.tscn" id="3_28ae7"]
 [ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="4_4g07q"]
+[ext_resource type="PackedScene" uid="uid://bpdcirpe0srko" path="res://scenes/environment/pillar_broken.tscn" id="4_28ae7"]
+[ext_resource type="PackedScene" uid="uid://cxk685nvoegaw" path="res://scenes/environment/banner.tscn" id="4_q0ote"]
+[ext_resource type="PackedScene" uid="uid://jmmxwlvbw500" path="res://scenes/environment/bones.tscn" id="5_41bnu"]
 [ext_resource type="PackedScene" uid="uid://c5xypa7aqa14l" path="res://scenes/enemies/archer.tscn" id="5_q0ote"]
 [ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="6_41bnu"]
+[ext_resource type="PackedScene" uid="uid://dgvwedirb2467" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 
 [node name="Demo_level" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -20,6 +24,7 @@ texture = ExtResource("2_18ckx")
 centered = false
 
 [node name="Wall Collisions" type="StaticBody2D" parent="." unique_id=1852057523]
+visible = false
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Wall Collisions" unique_id=1897180827]
@@ -30,11 +35,25 @@ polygon = PackedVector2Array(1557, 1547, 1553, 1059, 1525, 979, 1472, 945, 1287,
 [node name="Environment" type="Node2D" parent="." unique_id=783842434]
 y_sort_enabled = true
 
-[node name="Pillar" parent="Environment" unique_id=1896377077 instance=ExtResource("3_28ae7")]
-position = Vector2(1572, 1261)
+[node name="Banner" parent="Environment" unique_id=153699820 instance=ExtResource("4_q0ote")]
+position = Vector2(461.75, 1053.25)
+scale = Vector2(0.7049998, 0.48124966)
 
-[node name="Pillar2" parent="Environment" unique_id=276518798 instance=ExtResource("3_28ae7")]
-position = Vector2(2053, 1257)
+[node name="Banner2" parent="Environment" unique_id=223218222 instance=ExtResource("4_q0ote")]
+position = Vector2(690, 1053)
+scale = Vector2(0.7049998, 0.48124966)
+
+[node name="Bones" parent="Environment" unique_id=1606073443 instance=ExtResource("5_41bnu")]
+position = Vector2(2808, 1794)
+
+[node name="Bones2" parent="Environment" unique_id=521683404 instance=ExtResource("5_41bnu")]
+position = Vector2(1500, 577)
+
+[node name="PillarBroken" parent="Environment" unique_id=1896377077 instance=ExtResource("4_28ae7")]
+position = Vector2(2026, 1261)
+
+[node name="Pillar" parent="Environment" unique_id=1509611893 instance=ExtResource("3_28ae7")]
+position = Vector2(1572, 1261)
 
 [node name="Pillar3" parent="Environment" unique_id=729388996 instance=ExtResource("3_28ae7")]
 position = Vector2(1572, 1679)
@@ -42,8 +61,11 @@ position = Vector2(1572, 1679)
 [node name="Pillar4" parent="Environment" unique_id=748197096 instance=ExtResource("3_28ae7")]
 position = Vector2(2040, 1696)
 
+[node name="RuneForge" parent="." unique_id=902245493 instance=ExtResource("11_41bnu")]
+position = Vector2(552, 1326)
+
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
-position = Vector2(1780, 1468)
+position = Vector2(596, 1702)
 
 [node name="Archer" parent="." unique_id=1013600755 instance=ExtResource("5_q0ote")]
 position = Vector2(2732, 1536)
@@ -55,4 +77,4 @@ position = Vector2(1640, 433)
 position = Vector2(2003, 490)
 
 [node name="Ghoul3" parent="." unique_id=1041922160 instance=ExtResource("6_41bnu")]
-position = Vector2(2679, 1310)
+position = Vector2(2676, 1297)

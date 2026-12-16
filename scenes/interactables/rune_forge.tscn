@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dgvwedirb2467"]
+
+[ext_resource type="Script" uid="uid://bhdbqg867omo4" path="res://scripts/rune_forge.gd" id="1_drosi"]
+[ext_resource type="Texture2D" uid="uid://dakjtn0u40hyq" path="res://assets/map_props/runeforge.png" id="1_pa0tv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
+size = Vector2(150, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxoco"]
+size = Vector2(308, 153)
+
+[node name="RuneForge" type="StaticBody2D" unique_id=1172081672]
+collision_mask = 0
+script = ExtResource("1_drosi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=241926552]
+position = Vector2(1, -76)
+texture = ExtResource("1_pa0tv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1277824598]
+position = Vector2(2, -19.5)
+shape = SubResource("RectangleShape2D_s6ry7")
+
+[node name="InteractionZone" type="Area2D" parent="." unique_id=180541516]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=1959836709]
+position = Vector2(-2, 79)
+shape = SubResource("RectangleShape2D_cxoco")
+
+[node name="Label" type="Label" parent="." unique_id=2055194277]
+offset_left = -59.0
+offset_top = -200.0
+offset_right = 59.0
+offset_bottom = -167.0
+text = "Interact"
