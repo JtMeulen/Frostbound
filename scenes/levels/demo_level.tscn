@@ -15,6 +15,7 @@ script = ExtResource("1_18ckx")
 [node name="HUD" parent="." unique_id=1731254985 instance=ExtResource("1_jr7pl")]
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1469606249]
+z_index = -1
 texture = ExtResource("2_18ckx")
 centered = false
 

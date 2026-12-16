@@ -6,6 +6,7 @@ class_name Player extends CharacterBody2D
 @export var grip_cooldown := 3.0
 @export var grip_range := 800.0
 @export var grip_cone_degrees := 160.0
+@export var grip_rune: PackedScene;
 
 @onready var visual: Node2D = $Visual
 @onready var base_scale := absf(visual.scale.x)
@@ -14,6 +15,7 @@ class_name Player extends CharacterBody2D
 @onready var aim_point: Marker2D = $Visual/Aimpoint
 @onready var grip_line: Line2D = $GripLine
 @onready var grip_point: Marker2D = $Visual/Grippoint
+@onready var grip_hand: Sprite2D = $GripHand;
 @onready var sword_hitbox: Area2D = $Visual/SwordHitBox;
 
 signal hp_changed( new_value)
@@ -49,8 +51,7 @@ func _physics_process(delta: float) -> void:
 		_grip_closest_enemy()
 	
 	if is_instance_valid(grip_enemy):
-		grip_line.set_point_position(0, to_local(aim_point.global_position))
-		grip_line.set_point_position(1, to_local(grip_enemy.global_position))
+		_update_grip_visuals(aim_point.global_position, grip_enemy.global_position)
 	
 	if !isAttacking:
 		anim.play("walk" if velocity != Vector2.ZERO else "idle")
@@ -76,24 +77,40 @@ func _grip_closest_enemy() -> void:
 		grip_line.add_point(to_local(aim_point.global_position), 0)
 		grip_line.add_point(to_local(grip_enemy.global_position), 1)
 		grip_line.visible = true
+		grip_hand.visible = true
 		
 		# The enemy script is in control of actually moving the asset
 		# TODO: if player moves, it is not in front anymore, 
 		# it is only in this initial global_position
 		grip_enemy.grip_to_player(grip_point.global_position)
+		_spawn_rune(grip_enemy.global_position)
 		
 		# The line is visible for .3 seconds and the last .1 it fades out
 		await get_tree().create_timer(0.2).timeout
 		var tw := create_tween()
 		tw.tween_property(grip_line, "modulate:a", 0, .1)
+		tw.tween_property(grip_hand, "modulate:a", 0, .1)
 		await tw.finished
 
 		# reset the grip state
 		grip_enemy = null
+		grip_hand.visible = false
 		grip_line.visible = false
+		grip_hand.modulate.a = 1
 		grip_line.modulate.a = 1
 		grip_line.clear_points()
 		grip_cooldown_left = grip_cooldown
+
+func _update_grip_visuals(start_pos: Vector2, end_pos: Vector2) -> void:
+	grip_line.set_point_position(0, to_local(start_pos))
+	grip_line.set_point_position(1, to_local(end_pos))
+	grip_hand.global_position = end_pos
+	grip_hand.rotation = (end_pos - start_pos).angle()
+		
+func _spawn_rune(pos: Vector2) -> void:
+	var rune := grip_rune.instantiate()
+	rune.global_position = pos
+	get_parent().add_child(rune) 
 
 # AI function, too complex math
 func _sort_on_distance(a: Node2D, b: Node2D) -> bool:

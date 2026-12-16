@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d4jsewdy7hbi0" path="res://assets/knight_parts/shadow.png" id="1_1jxqw"]
 [ext_resource type="Script" uid="uid://da7hdx3t4ph1k" path="res://scripts/player.gd" id="1_smehm"]
+[ext_resource type="PackedScene" uid="uid://co5k1xgkyf0lv" path="res://scenes/enemies/grip_rune.tscn" id="2_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://bkyju8jr2odkw" path="res://assets/knight_parts/cape.png" id="2_dw050"]
 [ext_resource type="Texture2D" uid="uid://i8686d2j745a" path="res://assets/knight_parts/foot_back.png" id="3_b26j0"]
 [ext_resource type="Texture2D" uid="uid://cxgenejxuqvlh" path="res://assets/knight_parts/foot_front.png" id="4_n7ghd"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c4b8irh30d2jr" path="res://assets/knight_parts/head.png" id="6_ivps1"]
 [ext_resource type="Texture2D" uid="uid://hbporf0jb6ci" path="res://assets/knight_parts/sword.png" id="7_urp6f"]
 [ext_resource type="Texture2D" uid="uid://b461mc166mo63" path="res://assets/projectiles/grip_chain.png" id="9_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://crudogm7pgv0f" path="res://assets/projectiles/grip_hand.png" id="10_y4r1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
 size = Vector2(137.33334, 170.66669)
@@ -325,6 +327,10 @@ _data = {
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_smehm")
+grip_rune = ExtResource("2_d2wvv")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=215010835]
+position_smoothing_enabled = true
 
 [node name="Visual" type="Node2D" parent="." unique_id=2004633855]
 scale = Vector2(0.75, 0.75)
@@ -393,13 +399,15 @@ width = 30.0
 texture = ExtResource("9_ur7pv")
 texture_mode = 1
 
+[node name="GripHand" type="Sprite2D" parent="." unique_id=1731453519]
+visible = false
+z_index = 1
+texture = ExtResource("10_y4r1p")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108972095]
 position = Vector2(1, -12)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_s6ry7")
-
-[node name="Camera" type="Camera2D" parent="." unique_id=215010835]
-position_smoothing_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=832077241]
 libraries/ = SubResource("AnimationLibrary_y4r1p")

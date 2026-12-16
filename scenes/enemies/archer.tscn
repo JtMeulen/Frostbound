@@ -25,5 +25,8 @@ hurt_tex = ExtResource("3_vlvv2")
 attack_tex = ExtResource("4_d71b8")
 windup_tex = ExtResource("5_mak8i")
 
+[node name="Sprite" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="0" unique_id=1820700125]
+texture = ExtResource("2_c85qa")
+
 [node name="ArrowSpawnPoint" type="Marker2D" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="3" unique_id=1476038204]
 position = Vector2(78.666664, 22.666668)

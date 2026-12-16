@@ -13,3 +13,6 @@ idle_tex = ExtResource("2_v81jn")
 hurt_tex = ExtResource("3_fxkcu")
 attack_tex = ExtResource("4_0rs5k")
 windup_tex = ExtResource("5_bwnnb")
+
+[node name="Sprite" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="0" unique_id=1820700125]
+texture = ExtResource("2_v81jn")
