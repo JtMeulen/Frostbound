@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SwordData" format=3 uid="uid://diyvuksiwwh1j"]
+
+[ext_resource type="Script" uid="uid://b5q6edshrux1f" path="res://scripts/recourses/sword_data.gd" id="1_53rvs"]
+[ext_resource type="Texture2D" uid="uid://46pwuh0o34g0" path="res://assets/knight_parts/sword_2.png" id="2_dxwoj"]
+
+[resource]
+script = ExtResource("1_53rvs")
+texture = ExtResource("2_dxwoj")
+min_damage = 5
+max_damage = 10
+crit_chance = 15
+reach = 1.2
+display_name = "Frost Sword"
+metadata/_custom_type_script = "uid://b5q6edshrux1f"

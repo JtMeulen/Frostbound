@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SwordData" format=3 uid="uid://capphlc0sj2l6"]
+
+[ext_resource type="Script" uid="uid://b5q6edshrux1f" path="res://scripts/recourses/sword_data.gd" id="1_53rvs"]
+[ext_resource type="Texture2D" uid="uid://dldgchfvktygb" path="res://assets/knight_parts/sword_3.png" id="2_dxwoj"]
+
+[resource]
+script = ExtResource("1_53rvs")
+texture = ExtResource("2_dxwoj")
+min_damage = 12
+max_damage = 20
+crit_chance = 20
+reach = 1.2
+display_name = "Blood Sword"
+metadata/_custom_type_script = "uid://b5q6edshrux1f"

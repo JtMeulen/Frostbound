@@ -8,12 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://cxgenejxuqvlh" path="res://assets/knight_parts/foot_front.png" id="4_n7ghd"]
 [ext_resource type="Texture2D" uid="uid://88c1awu55y6" path="res://assets/knight_parts/body.png" id="5_nvl01"]
 [ext_resource type="Texture2D" uid="uid://c4b8irh30d2jr" path="res://assets/knight_parts/head.png" id="6_ivps1"]
-[ext_resource type="Texture2D" uid="uid://hbporf0jb6ci" path="res://assets/knight_parts/sword.png" id="7_urp6f"]
+[ext_resource type="Texture2D" uid="uid://c1pmpt1tjxlhu" path="res://assets/knight_parts/sword_1.png" id="9_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://b461mc166mo63" path="res://assets/projectiles/grip_chain.png" id="9_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://crudogm7pgv0f" path="res://assets/projectiles/grip_hand.png" id="10_y4r1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
-size = Vector2(137.33334, 170.66669)
+size = Vector2(133.33334, 232)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cxoco"]
 size = Vector2(86, 110)
@@ -365,7 +365,7 @@ texture = ExtResource("6_ivps1")
 position = Vector2(60, -43)
 rotation = 0.38397244
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("7_urp6f")
+texture = ExtResource("9_d2wvv")
 offset = Vector2(0, -50)
 
 [node name="SwordHitBox" type="Area2D" parent="Visual" unique_id=378366052]
@@ -373,7 +373,7 @@ collision_layer = 8
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/SwordHitBox" unique_id=1170508493]
-position = Vector2(122, -81.333336)
+position = Vector2(120, -72)
 shape = SubResource("RectangleShape2D_s6ry7")
 disabled = true
 
