@@ -10,7 +10,7 @@ var is_active := false
 func _ready() -> void:
 	super()
 	
-	var is_active = Story.has_flag(story_flag)
+	is_active = Story.has_flag(story_flag)
 	
 	if is_active:
 		_turn_on_brazier()
