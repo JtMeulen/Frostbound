@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dp0b7pjp10bga"]
 
-[ext_resource type="Script" uid="uid://de3qclmwvx266" path="res://scripts/game_over.gd" id="1_xeevv"]
+[ext_resource type="Script" uid="uid://de3qclmwvx266" path="res://scripts/game/game_over.gd" id="1_xeevv"]
 [ext_resource type="FontFile" uid="uid://cah0ym4aij6nm" path="res://assets/ui/fonts/Cinzel-Black.ttf" id="2_tbwuq"]
 [ext_resource type="FontFile" uid="uid://wolju4lnuk7m" path="res://assets/ui/fonts/Cinzel-Regular.ttf" id="3_racf3"]
 

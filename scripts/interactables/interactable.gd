@@ -1,4 +1,4 @@
-extends StaticBody2D
+class_name Interactable extends StaticBody2D
 
 @onready var interaction_zone: Area2D = $InteractionZone
 @onready var label: Label = $Label
@@ -13,11 +13,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and _is_player_inside:
-		print("activate forge")
-		# TODO: check if story flag "forge_lit" is not yet set
-		# - forge_lit -> dialog with "nothing happens"
-		# - 2x braziers -> dialog "received sword"
-		# - nothing -> dialog with "light the braziers to activate"
+		
 
 func _player_entered(_body) -> void:
 	_is_player_inside = true
@@ -26,3 +22,18 @@ func _player_entered(_body) -> void:
 func _player_exited(_body) -> void:
 	_is_player_inside = false
 	label.visible = false
+
+func handle_interaction():
+	print("Override 'handle_interaction' function in own script")
+	var _is_forge_lit := Story.has_flag(Story.Flags.FORGE_LIT)
+
+	if _is_forge_lit:
+		print("Forge is already lit")
+		return
+	#if not _braziers_activated:
+	#	print("Activate both braziers first")
+	#	return
+	if not _is_forge_lit:
+		print("Lighting forge")
+		Story.set_flag(Story.Flags.FORGE_LIT)
+		return

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://co5k1xgkyf0lv"]
 
-[ext_resource type="Script" uid="uid://fedp8wgshj8l" path="res://scripts/grip_rune.gd" id="1_1gwa5"]
+[ext_resource type="Script" uid="uid://fedp8wgshj8l" path="res://scripts/player/grip_rune.gd" id="1_1gwa5"]
 [ext_resource type="Texture2D" uid="uid://bjw0wwyxjjsuy" path="res://assets/projectiles/grip_ring.png" id="1_3rtf1"]
 
 [node name="grip_rune" type="Sprite2D" unique_id=350022080]

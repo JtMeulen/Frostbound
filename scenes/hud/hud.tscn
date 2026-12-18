@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dt6eqhrvslatn"]
 
-[ext_resource type="Script" uid="uid://05lrhntb2hs4" path="res://scripts/hud.gd" id="1_gdt2y"]
+[ext_resource type="Script" uid="uid://05lrhntb2hs4" path="res://scripts/game/hud.gd" id="1_gdt2y"]
 [ext_resource type="Texture2D" uid="uid://cashek1ateugs" path="res://assets/ui/health_under.png" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://cd8jy5yrahf3n" path="res://assets/ui/health_frame.png" id="2_gdt2y"]
 [ext_resource type="Texture2D" uid="uid://dietmqosobs7m" path="res://assets/ui/health_fill.png" id="3_wm3ai"]
