@@ -19,14 +19,19 @@ script = ExtResource("1_18ckx")
 
 [node name="HUD" parent="." unique_id=1731254985 instance=ExtResource("1_jr7pl")]
 
+[node name="MoodLight" type="CanvasModulate" parent="." unique_id=51613051]
+color = Color(0.8303559, 0.8994182, 0.9999996, 1)
+metadata/_edit_lock_ = true
+
 [node name="Map" type="Sprite2D" parent="." unique_id=1469606249]
 z_index = -1
 texture = ExtResource("2_18ckx")
 centered = false
+metadata/_edit_lock_ = true
 
 [node name="Wall Collisions" type="StaticBody2D" parent="." unique_id=1852057523]
-visible = false
 collision_mask = 0
+metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Wall Collisions" unique_id=1897180827]
 position = Vector2(1348, 218)
@@ -62,28 +67,34 @@ position = Vector2(1572, 1679)
 [node name="Pillar4" parent="Environment" unique_id=748197096 instance=ExtResource("3_28ae7")]
 position = Vector2(2040, 1696)
 
-[node name="RuneForge" parent="." unique_id=1172081672 instance=ExtResource("11_41bnu")]
-position = Vector2(563, 1318)
+[node name="Interactables" type="Node2D" parent="." unique_id=1377236092]
+y_sort_enabled = true
 
-[node name="Brazier" parent="." unique_id=768054804 instance=ExtResource("12_3teai")]
-position = Vector2(267, 1415)
-story_flag = 1
-
-[node name="Brazier2" parent="." unique_id=2070444352 instance=ExtResource("12_3teai")]
+[node name="Brazier2" parent="Interactables" unique_id=2070444352 instance=ExtResource("12_3teai")]
 position = Vector2(916, 1406)
 story_flag = 2
 
-[node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
-position = Vector2(596, 1702)
+[node name="Brazier" parent="Interactables" unique_id=768054804 instance=ExtResource("12_3teai")]
+position = Vector2(267, 1415)
+story_flag = 1
 
-[node name="Archer" parent="." unique_id=1013600755 instance=ExtResource("5_q0ote")]
+[node name="RuneForge" parent="Interactables" unique_id=1172081672 instance=ExtResource("11_41bnu")]
+position = Vector2(563, 1318)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=872503996]
+y_sort_enabled = true
+
+[node name="Ghoul3" parent="Enemies" unique_id=1041922160 instance=ExtResource("6_41bnu")]
+position = Vector2(2676, 1297)
+
+[node name="Archer" parent="Enemies" unique_id=1013600755 instance=ExtResource("5_q0ote")]
 position = Vector2(2732, 1536)
 
-[node name="Ghoul" parent="." unique_id=1592554846 instance=ExtResource("6_41bnu")]
+[node name="Ghoul" parent="Enemies" unique_id=1592554846 instance=ExtResource("6_41bnu")]
 position = Vector2(1640, 433)
 
-[node name="Ghoul2" parent="." unique_id=1516131827 instance=ExtResource("6_41bnu")]
+[node name="Ghoul2" parent="Enemies" unique_id=1516131827 instance=ExtResource("6_41bnu")]
 position = Vector2(2003, 490)
 
-[node name="Ghoul3" parent="." unique_id=1041922160 instance=ExtResource("6_41bnu")]
-position = Vector2(2676, 1297)
+[node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
+position = Vector2(596, 1702)

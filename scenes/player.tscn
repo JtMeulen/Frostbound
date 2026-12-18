@@ -330,6 +330,7 @@ script = ExtResource("1_smehm")
 grip_rune = ExtResource("2_d2wvv")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=215010835]
+zoom = Vector2(0.8, 0.8)
 position_smoothing_enabled = true
 
 [node name="Visual" type="Node2D" parent="." unique_id=2004633855]
