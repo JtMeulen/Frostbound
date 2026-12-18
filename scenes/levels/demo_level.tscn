@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c5xypa7aqa14l" path="res://scenes/enemies/archer.tscn" id="5_q0ote"]
 [ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="6_41bnu"]
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
+[ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
 
 [node name="Demo_level" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -63,6 +64,14 @@ position = Vector2(2040, 1696)
 
 [node name="RuneForge" parent="." unique_id=1172081672 instance=ExtResource("11_41bnu")]
 position = Vector2(563, 1318)
+
+[node name="Brazier" parent="." unique_id=768054804 instance=ExtResource("12_3teai")]
+position = Vector2(267, 1415)
+story_flag = 1
+
+[node name="Brazier2" parent="." unique_id=2070444352 instance=ExtResource("12_3teai")]
+position = Vector2(916, 1406)
+story_flag = 2
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
 position = Vector2(596, 1702)

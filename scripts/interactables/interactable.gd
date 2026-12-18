@@ -2,6 +2,7 @@ class_name Interactable extends StaticBody2D
 
 @onready var interaction_zone: Area2D = $InteractionZone
 @onready var label: Label = $Label
+@onready var sprite: Sprite2D = $Sprite2D
 
 var _is_player_inside := false
 

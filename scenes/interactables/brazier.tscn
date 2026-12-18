@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cau52q8ukirbg"]
+
+[ext_resource type="PackedScene" uid="uid://dgvwedirb2467" path="res://scenes/interactables/interactable.tscn" id="1_i7svf"]
+[ext_resource type="Script" uid="uid://ddwgmg7gwgekk" path="res://scripts/interactables/brazier.gd" id="2_0elxp"]
+[ext_resource type="Texture2D" uid="uid://b651huvx4k1kw" path="res://assets/map_props/brazier.png" id="2_utr4x"]
+[ext_resource type="Texture2D" uid="uid://ba1myvgafrver" path="res://assets/map_props/brazier_unlit.png" id="3_utr4x"]
+[ext_resource type="Texture2D" uid="uid://hva3wgg1odl1" path="res://assets/map_props/flame_sheet.png" id="5_a4vb6"]
+[ext_resource type="Texture2D" uid="uid://b8bf40ccf3xb6" path="res://assets/map_props/light_glow.png" id="5_cg1jp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg1jp"]
+atlas = ExtResource("5_a4vb6")
+region = Rect2(0, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m5en"]
+atlas = ExtResource("5_a4vb6")
+region = Rect2(100, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0j1c"]
+atlas = ExtResource("5_a4vb6")
+region = Rect2(200, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8pgk"]
+atlas = ExtResource("5_a4vb6")
+region = Rect2(300, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g53s"]
+atlas = ExtResource("5_a4vb6")
+region = Rect2(400, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkgnw"]
+atlas = ExtResource("5_a4vb6")
+region = Rect2(500, 0, 100, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cxoco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cg1jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8m5en")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0j1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8pgk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g53s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkgnw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Brazier" unique_id=1172081672 instance=ExtResource("1_i7svf")]
+script = ExtResource("2_0elxp")
+story_flag = 0
+brazier_lit_tex = ExtResource("2_utr4x")
+
+[node name="Sprite2D" parent="." index="0" unique_id=241926552]
+position = Vector2(1, -106)
+texture = ExtResource("3_utr4x")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1277824598]
+position = Vector2(-1, -27)
+scale = Vector2(0.71999836, 1.4)
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=1636951451]
+position = Vector2(0, -177)
+enabled = false
+color = Color(1, 0.38225392, 0.21967727, 1)
+energy = 15.0
+texture = ExtResource("5_cg1jp")
+
+[node name="Flame" type="AnimatedSprite2D" parent="." index="4" unique_id=1363552448]
+visible = false
+position = Vector2(0, -210)
+sprite_frames = SubResource("SpriteFrames_cxoco")
+frame_progress = 0.017538238
+
+[node name="Label" parent="." index="5" unique_id=2055194277]
+offset_top = -215.0
+offset_bottom = -182.0
