@@ -1,7 +1,7 @@
 extends Node
 
 enum Flags { 
-	FORGE_LIT,
+	FORGE_USED,
 	BRAZIER_1,
 	BRAZIER_2,
 }
@@ -12,7 +12,7 @@ signal story_flags_update
 
 func set_flag(flag: Flags):
 	story_flags[flag] = true
-	story_flags_update.emit(story_flags)
+	story_flags_update.emit()
 	
 func has_flag(flag: Flags) -> bool:
 	return story_flags.get(flag, false)

@@ -74,14 +74,14 @@ scale = Vector2(0.71999836, 1.4)
 position = Vector2(0, -177)
 enabled = false
 color = Color(1, 0.38225392, 0.21967727, 1)
-energy = 15.0
+energy = 5.46
 texture = ExtResource("5_cg1jp")
 
 [node name="Flame" type="AnimatedSprite2D" parent="." index="4" unique_id=1363552448]
 visible = false
 position = Vector2(0, -210)
 sprite_frames = SubResource("SpriteFrames_cxoco")
-frame_progress = 0.017538238
+frame_progress = 0.25170854
 
 [node name="Label" parent="." index="5" unique_id=2055194277]
 offset_top = -215.0
