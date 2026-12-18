@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://jmmxwlvbw500" path="res://scenes/environment/bones.tscn" id="5_41bnu"]
 [ext_resource type="PackedScene" uid="uid://c5xypa7aqa14l" path="res://scenes/enemies/archer.tscn" id="5_q0ote"]
 [ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="6_41bnu"]
+[ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 
 [node name="Demo_level" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -59,6 +60,9 @@ position = Vector2(1572, 1679)
 
 [node name="Pillar4" parent="Environment" unique_id=748197096 instance=ExtResource("3_28ae7")]
 position = Vector2(2040, 1696)
+
+[node name="RuneForge" parent="." unique_id=1172081672 instance=ExtResource("11_41bnu")]
+position = Vector2(563, 1318)
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
 position = Vector2(596, 1702)
