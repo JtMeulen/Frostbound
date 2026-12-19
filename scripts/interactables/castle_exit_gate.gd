@@ -13,7 +13,7 @@ func handle_interaction() -> void:
 		print("You need to use the forge to equip your frost sword first")
 		return
 	
-	interaction_zone.set_deferred("monitoring", false)
+	disable_interaction()
 
 	var tw := create_tween()
 	tw.tween_property(

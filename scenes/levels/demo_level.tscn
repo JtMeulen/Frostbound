@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dv0ibkc410mnw" path="res://scenes/interactables/castle_exit_gate.tscn" id="10_y2i6d"]
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
+[ext_resource type="PackedScene" uid="uid://dk503pspi0ej2" path="res://scenes/interactables/health_pickup.tscn" id="14_gymtb"]
 
 [node name="Demo_level" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -83,6 +84,10 @@ position = Vector2(563, 1318)
 
 [node name="CastleExitGate" parent="Interactables" unique_id=301787843 instance=ExtResource("10_y2i6d")]
 position = Vector2(1776, 944)
+
+[node name="HealthPickup" parent="Interactables" unique_id=953464577 instance=ExtResource("14_gymtb")]
+position = Vector2(338, 1767)
+heal_amount = 20
 
 [node name="Enemies" type="Node2D" parent="." unique_id=872503996]
 y_sort_enabled = true

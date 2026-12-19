@@ -181,6 +181,12 @@ func take_damage(amount: int) -> void:
 	await get_tree().create_timer(1).timeout
 	isInvulnerable = false
 
+func heal(amount: int) -> void:
+	var new_hp = hp + amount
+	hp = clampi(new_hp, 0, max_hp)
+	hp_changed.emit(hp)
+	# TODO effect?
+
 func get_aim_position() -> Vector2:
 	return aim_point.global_position
 

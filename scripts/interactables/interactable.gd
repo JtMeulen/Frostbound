@@ -27,3 +27,6 @@ func _player_exited(_body) -> void:
 
 func handle_interaction():
 	print("Override 'handle_interaction' function in own script")
+	
+func disable_interaction():
+	interaction_zone.set_deferred("monitoring", false)

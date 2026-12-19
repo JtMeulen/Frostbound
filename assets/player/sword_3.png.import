@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byvi4rnevenqb"
-path="res://.godot/imported/sword_4.png-b6d3afa11cdd5fb9f3f9e8e9088c7d2b.ctex"
+uid="uid://dldgchfvktygb"
+path="res://.godot/imported/sword_3.png-59349d3c743ebe5b00810ad2d522192a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/knight_parts/sword_4.png"
-dest_files=["res://.godot/imported/sword_4.png-b6d3afa11cdd5fb9f3f9e8e9088c7d2b.ctex"]
+source_file="res://assets/player/sword_3.png"
+dest_files=["res://.godot/imported/sword_3.png-59349d3c743ebe5b00810ad2d522192a.ctex"]
 
 [params]
 

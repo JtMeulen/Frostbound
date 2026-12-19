@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dk503pspi0ej2"]
+
+[ext_resource type="PackedScene" uid="uid://dgvwedirb2467" path="res://scenes/interactables/interactable.tscn" id="1_73b0q"]
+[ext_resource type="Texture2D" uid="uid://de2x3gwrmenl1" path="res://assets/map_props/remains_lit.png" id="2_gt6v3"]
+[ext_resource type="Script" uid="uid://bl75jy6le8yse" path="res://scripts/interactables/health_pickup.gd" id="2_rsjny"]
+[ext_resource type="Texture2D" uid="uid://cfbmbqcrydn0b" path="res://assets/map_props/remains_spent.png" id="3_tip27"]
+[ext_resource type="Texture2D" uid="uid://b8bf40ccf3xb6" path="res://assets/effects/light_glow.png" id="4_x6042"]
+
+[node name="HealthPickup" unique_id=1172081672 instance=ExtResource("1_73b0q")]
+script = ExtResource("2_rsjny")
+used_tex = ExtResource("3_tip27")
+heal_amount = 0
+
+[node name="Sprite2D" parent="." index="0" unique_id=241926552]
+position = Vector2(1, -58)
+texture = ExtResource("2_gt6v3")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1277824598]
+visible = false
+position = Vector2(2, -18.5)
+scale = Vector2(0.8399991, 1)
+
+[node name="InteractionZone" parent="." index="2" unique_id=180541516]
+visible = false
+
+[node name="CollisionShape2D" parent="InteractionZone" index="0" unique_id=1959836709]
+position = Vector2(0, -10)
+scale = Vector2(1.1518862, 1.8088651)
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=1107397980]
+position = Vector2(1, -26)
+color = Color(0, 0.5478505, 0.9079859, 1)
+energy = 0.38
+texture = ExtResource("4_x6042")
+
+[node name="Label" parent="." index="4" unique_id=2055194277]
+offset_left = -94.0
+offset_top = -125.0
+offset_right = 108.0
+offset_bottom = -92.0
+text = "Restore health"

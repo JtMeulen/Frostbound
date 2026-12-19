@@ -19,7 +19,7 @@ position = Vector2(1, 47)
 
 [node name="Label" parent="." index="3" unique_id=2055194277]
 offset_left = -65.0
-offset_top = -190.0
+offset_top = -219.0
 offset_right = 68.0
-offset_bottom = -157.0
+offset_bottom = -186.0
 text = "Open gate"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8bf40ccf3xb6"
-path="res://.godot/imported/light_glow.png-285835fce3ba87a9f43ed5aa535c7f15.ctex"
+uid="uid://d4jsewdy7hbi0"
+path="res://.godot/imported/shadow.png-3eafe32b22fc48522807b9c171b4769a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/map_props/light_glow.png"
-dest_files=["res://.godot/imported/light_glow.png-285835fce3ba87a9f43ed5aa535c7f15.ctex"]
+source_file="res://assets/player/shadow.png"
+dest_files=["res://.godot/imported/shadow.png-3eafe32b22fc48522807b9c171b4769a.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i8686d2j745a"
-path="res://.godot/imported/foot_back.png-d1bf7cdf0b618dcced904310b5f4d517.ctex"
+uid="uid://46pwuh0o34g0"
+path="res://.godot/imported/sword_2.png-9af8c8f55202bf9d03b9f134dbf81fb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/knight_parts/foot_back.png"
-dest_files=["res://.godot/imported/foot_back.png-d1bf7cdf0b618dcced904310b5f4d517.ctex"]
+source_file="res://assets/player/sword_2.png"
+dest_files=["res://.godot/imported/sword_2.png-9af8c8f55202bf9d03b9f134dbf81fb9.ctex"]
 
 [params]
 

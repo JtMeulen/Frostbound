@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dgvwedirb2467" path="res://scenes/interactables/interactable.tscn" id="1_drosi"]
 [ext_resource type="Texture2D" uid="uid://dakjtn0u40hyq" path="res://assets/map_props/runeforge.png" id="1_pa0tv"]
 [ext_resource type="Script" uid="uid://b80flo4yt5ncn" path="res://scripts/interactables/rune_forge.gd" id="2_h6lxy"]
-[ext_resource type="Texture2D" uid="uid://b8bf40ccf3xb6" path="res://assets/map_props/light_glow.png" id="4_ksyfj"]
+[ext_resource type="Texture2D" uid="uid://b8bf40ccf3xb6" path="res://assets/effects/light_glow.png" id="4_ksyfj"]
 
 [node name="RuneForge" unique_id=1172081672 instance=ExtResource("1_drosi")]
 script = ExtResource("2_h6lxy")

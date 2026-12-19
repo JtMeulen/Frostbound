@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxgenejxuqvlh"
-path="res://.godot/imported/foot_front.png-2bdcdc0d9b9cce71688c860e8d96e97c.ctex"
+uid="uid://dcicfs2d08u1p"
+path="res://.godot/imported/soul_wisp.png-ef13281cd6e3f5836b17e6a7183ee06d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/knight_parts/foot_front.png"
-dest_files=["res://.godot/imported/foot_front.png-2bdcdc0d9b9cce71688c860e8d96e97c.ctex"]
+source_file="res://assets/effects/soul_wisp.png"
+dest_files=["res://.godot/imported/soul_wisp.png-ef13281cd6e3f5836b17e6a7183ee06d.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkyju8jr2odkw"
-path="res://.godot/imported/cape.png-5b0084dbdb0cb793f3abf16ace94aa6a.ctex"
+uid="uid://i8686d2j745a"
+path="res://.godot/imported/foot_back.png-bd884bfb15978a804b5fb2e2de22b0f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/knight_parts/cape.png"
-dest_files=["res://.godot/imported/cape.png-5b0084dbdb0cb793f3abf16ace94aa6a.ctex"]
+source_file="res://assets/player/foot_back.png"
+dest_files=["res://.godot/imported/foot_back.png-bd884bfb15978a804b5fb2e2de22b0f1.ctex"]
 
 [params]
 
