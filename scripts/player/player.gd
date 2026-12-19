@@ -7,9 +7,7 @@ class_name Player extends CharacterBody2D
 @export var grip_range := 800.0
 @export var grip_cone_degrees := 160.0
 @export var grip_rune: PackedScene;
-@export var min_damage := 5
-@export var max_damage := 10
-@export var crit_chance := 15
+@export var swords: Array[SwordData]
 
 @onready var visual: Node2D = $Visual
 @onready var base_scale := absf(visual.scale.x)
@@ -19,6 +17,7 @@ class_name Player extends CharacterBody2D
 @onready var grip_line: Line2D = $GripLine
 @onready var grip_point: Marker2D = $Visual/Grippoint
 @onready var grip_hand: Sprite2D = $GripHand;
+@onready var sword_tex: Sprite2D = $Visual/Sword
 @onready var sword_hitbox: Area2D = $Visual/SwordHitBox;
 @onready var grip_raycast: RayCast2D = $GripRayCast
 
@@ -30,9 +29,17 @@ var isInvulnerable := false
 var grip_cooldown_left := 0.0
 var grip_enemy: Node2D
 
+# Sword data
+var sword_level = 0
+var min_damage := 5
+var max_damage := 10
+var crit_chance := 15
+
 func _ready() -> void:
 	sword_hitbox.area_entered.connect(_on_sword_hit)
 	grip_line.visible = false
+	# TODO perhaps this should come from saved data
+	equip_sword(sword_level)
 
 func _physics_process(delta: float) -> void:
 	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)
@@ -59,6 +66,15 @@ func _physics_process(delta: float) -> void:
 	
 	if !isAttacking:
 		anim.play("walk" if velocity != Vector2.ZERO else "idle")
+
+func equip_sword(level: int) -> void:
+	sword_level = level
+	var data = swords[level]
+	min_damage = data.min_damage
+	max_damage = data.max_damage
+	crit_chance = data.crit_chance
+	sword_tex.texture = data.texture
+	sword_hitbox.scale = Vector2.ONE * data.reach
 
 func _on_sword_hit(area: Area2D):
 	var damage := randi_range(min_damage, max_damage)
