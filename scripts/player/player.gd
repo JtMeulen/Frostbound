@@ -67,15 +67,6 @@ func _physics_process(delta: float) -> void:
 	if !isAttacking:
 		anim.play("walk" if velocity != Vector2.ZERO else "idle")
 
-func equip_sword(level: int) -> void:
-	sword_level = level
-	var data = swords[level]
-	min_damage = data.min_damage
-	max_damage = data.max_damage
-	crit_chance = data.crit_chance
-	sword_tex.texture = data.texture
-	sword_hitbox.scale = Vector2.ONE * data.reach
-
 func _on_sword_hit(area: Area2D):
 	var damage := randi_range(min_damage, max_damage)
 	var is_crit := randf() * 100 < crit_chance
@@ -192,3 +183,15 @@ func take_damage(amount: int) -> void:
 
 func get_aim_position() -> Vector2:
 	return aim_point.global_position
+
+func equip_sword(level: int) -> void:
+	# TODO: This should show an animation. 
+	# Maybe player holds up sword, and it changes with a flash. 
+	# Some elements from the forge flow into the sword
+	sword_level = level
+	var data = swords[level]
+	min_damage = data.min_damage
+	max_damage = data.max_damage
+	crit_chance = data.crit_chance
+	sword_tex.texture = data.texture
+	sword_hitbox.scale = Vector2.ONE * data.reach
