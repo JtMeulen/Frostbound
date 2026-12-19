@@ -81,7 +81,7 @@ texture = ExtResource("5_cg1jp")
 visible = false
 position = Vector2(0, -210)
 sprite_frames = SubResource("SpriteFrames_cxoco")
-frame_progress = 0.5904085
+frame_progress = 0.9082401
 
 [node name="Label" parent="." index="5" unique_id=2055194277]
 offset_top = -215.0

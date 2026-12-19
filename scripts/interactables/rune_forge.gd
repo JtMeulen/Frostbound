@@ -5,6 +5,7 @@ var _brazier_2_lit := false
 var _is_forge_lit := false
 
 @onready var light_point: PointLight2D = $PointLight2D
+@onready var player: Player = get_tree().get_first_node_in_group("player")
 
 func _ready() -> void:
 	super()
@@ -13,7 +14,7 @@ func _ready() -> void:
 	_is_forge_lit = Story.has_flag(Story.Flags.FORGE_USED)
 	
 	if _is_forge_lit:
-		light_forge()
+		_light_forge()
 
 func handle_interaction():
 	if _is_forge_lit:
@@ -23,13 +24,14 @@ func handle_interaction():
 		print("Activate both braziers first")
 		return
 
-	light_forge()
+	_light_forge()
 	_is_forge_lit = true
 	Story.set_flag(Story.Flags.FORGE_USED)
+	player.equip_sword(1)
 
 func _handle_story_update() -> void:
 	_brazier_1_lit = Story.has_flag(Story.Flags.BRAZIER_1)
 	_brazier_2_lit = Story.has_flag(Story.Flags.BRAZIER_2)
 
-func light_forge() -> void:
+func _light_forge() -> void:
 	light_point.enabled = true

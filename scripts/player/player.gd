@@ -30,7 +30,7 @@ var grip_cooldown_left := 0.0
 var grip_enemy: Node2D
 
 # Sword data
-var sword_level = 0
+var sword_level := 0
 var min_damage := 5
 var max_damage := 10
 var crit_chance := 15
@@ -39,7 +39,7 @@ func _ready() -> void:
 	sword_hitbox.area_entered.connect(_on_sword_hit)
 	grip_line.visible = false
 	# TODO perhaps this should come from saved data
-	equip_sword(sword_level)
+	equip_sword(0)
 
 func _physics_process(delta: float) -> void:
 	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)

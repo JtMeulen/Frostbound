@@ -21,7 +21,7 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD }
 @onready var attack_hitbox_shape: CollisionShape2D = $Visual/AttackHitBox/CollisionShape2D
 
 @onready var base_scale := absf(visual.scale.x)
-@onready var player := get_tree().get_first_node_in_group("player")
+@onready var player: Player = get_tree().get_first_node_in_group("player")
 
 var hp: int;
 var state = State.IDLE
