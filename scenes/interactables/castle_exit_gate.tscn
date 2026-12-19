@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dv0ibkc410mnw"]
+
+[ext_resource type="PackedScene" uid="uid://dgvwedirb2467" path="res://scenes/interactables/interactable.tscn" id="1_uriai"]
+[ext_resource type="Texture2D" uid="uid://c4g14k4gc8tlb" path="res://assets/map_props/gate.png" id="2_ab8ya"]
+[ext_resource type="Script" uid="uid://6x67qtiklsk1" path="res://scripts/interactables/castle_exit_gate.gd" id="2_l511q"]
+
+[node name="CastleExitGate" unique_id=1172081672 instance=ExtResource("1_uriai")]
+script = ExtResource("2_l511q")
+
+[node name="Sprite2D" parent="." index="0" unique_id=241926552]
+position = Vector2(1, -92)
+texture = ExtResource("2_ab8ya")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1277824598]
+scale = Vector2(1.5600013, 1)
+
+[node name="CollisionShape2D" parent="InteractionZone" parent_id_path=PackedInt32Array(180541516) index="0" unique_id=1959836709]
+position = Vector2(1, 47)
+
+[node name="Label" parent="." index="3" unique_id=2055194277]
+offset_left = -65.0
+offset_top = -190.0
+offset_right = 68.0
+offset_bottom = -157.0
+text = "Open gate"

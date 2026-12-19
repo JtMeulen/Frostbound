@@ -59,7 +59,7 @@ animations = [{
 
 [node name="Brazier" unique_id=1172081672 instance=ExtResource("1_i7svf")]
 script = ExtResource("2_0elxp")
-story_flag = 0
+story_flag = 1
 brazier_lit_tex = ExtResource("2_utr4x")
 
 [node name="Sprite2D" parent="." index="0" unique_id=241926552]
@@ -81,7 +81,7 @@ texture = ExtResource("5_cg1jp")
 visible = false
 position = Vector2(0, -210)
 sprite_frames = SubResource("SpriteFrames_cxoco")
-frame_progress = 0.9082401
+frame_progress = 0.51884234
 
 [node name="Label" parent="." index="5" unique_id=2055194277]
 offset_top = -215.0

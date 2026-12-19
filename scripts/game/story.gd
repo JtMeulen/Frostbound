@@ -1,9 +1,11 @@
 extends Node
 
+# NEVER CHANGE THE ORDER, AS IT BREAKS THE GAME. JUST ADD NEW ONES
 enum Flags { 
 	FORGE_USED,
 	BRAZIER_1,
 	BRAZIER_2,
+	CASTLE_GATE_OPEN
 }
 
 var story_flags := {}

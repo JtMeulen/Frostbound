@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://jmmxwlvbw500" path="res://scenes/environment/bones.tscn" id="5_41bnu"]
 [ext_resource type="PackedScene" uid="uid://c5xypa7aqa14l" path="res://scenes/enemies/archer.tscn" id="5_q0ote"]
 [ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="6_41bnu"]
+[ext_resource type="PackedScene" uid="uid://dv0ibkc410mnw" path="res://scenes/interactables/castle_exit_gate.tscn" id="10_y2i6d"]
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
 
@@ -76,10 +77,12 @@ story_flag = 2
 
 [node name="Brazier" parent="Interactables" unique_id=768054804 instance=ExtResource("12_3teai")]
 position = Vector2(267, 1415)
-story_flag = 1
 
 [node name="RuneForge" parent="Interactables" unique_id=1172081672 instance=ExtResource("11_41bnu")]
 position = Vector2(563, 1318)
+
+[node name="CastleExitGate" parent="Interactables" unique_id=301787843 instance=ExtResource("10_y2i6d")]
+position = Vector2(1776, 944)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=872503996]
 y_sort_enabled = true
@@ -107,3 +110,4 @@ attack_range = 90.0
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
 position = Vector2(596, 1702)
+speed = 800.0

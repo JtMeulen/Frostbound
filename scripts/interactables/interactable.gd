@@ -1,6 +1,7 @@
 class_name Interactable extends StaticBody2D
 
 @onready var interaction_zone: Area2D = $InteractionZone
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var label: Label = $Label
 @onready var sprite: Sprite2D = $Sprite2D
 
