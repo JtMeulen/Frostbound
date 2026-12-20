@@ -1,3 +1,5 @@
+![Frostbound Logo](./assets/ui/logo_frostbound.png)
+
 # Frostbound
 
 A top-down 2D action-adventure made in Godot 4. You play Vael, a freshly raised undead knight serving the Pale King in a frozen north. Fight ghouls and archers, drag enemies to you with Grave Pull, light the braziers, wake the runeforge and open the castle gate.
@@ -6,12 +8,12 @@ A top-down 2D action-adventure made in Godot 4. You play Vael, a freshly raised 
 
 ## Controls
 
-| Action | Keys |
-| --- | --- |
-| Move | WASD or arrow keys |
-| Sword attack | Space |
-| Grave Pull (grip) | R |
-| Interact | F or Enter |
+| Action            | Keys               |
+| ----------------- | ------------------ |
+| Move              | WASD or arrow keys |
+| Sword attack      | Space              |
+| Grave Pull (grip) | R                  |
+| Interact          | F or Enter         |
 
 ## Run it
 

@@ -14,3 +14,5 @@ func _handle_healthbar_update(new_value):
 	tw.tween_property(health_bar, "value", new_value, 0.2);
 	
 	# TODO: Add some effects when in critical range
+
+func

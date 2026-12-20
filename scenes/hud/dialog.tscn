@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dqj8o5play4ur"]
+
+[node name="Dialog" type="CanvasLayer" unique_id=1731254985]
+visible = false
+
+[node name="DialogBox" type="PanelContainer" parent="." unique_id=1027191965]
+propagate_maximum_size = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.75
+offset_top = -213.0
+offset_right = 300.75
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+metadata/_edit_lock_ = true
+
+[node name="Text" type="RichTextLabel" parent="DialogBox" unique_id=577575622]
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = false
