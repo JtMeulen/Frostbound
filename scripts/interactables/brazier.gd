@@ -19,7 +19,7 @@ func _turn_on_brazier() -> void:
 	flame.visible = true
 
 func handle_interaction() -> void:
+	disable_interaction()
 	_turn_on_brazier()
 	Story.set_flag(story_flag)
 	is_active = true
-	disable_interaction()

@@ -7,6 +7,7 @@ class_name Player extends CharacterBody2D
 @export var grip_range := 800.0
 @export var grip_cone_degrees := 160.0
 @export var grip_rune: PackedScene;
+@export var heal_burst: PackedScene
 @export var swords: Array[SwordData]
 
 @onready var visual: Node2D = $Visual
@@ -185,7 +186,7 @@ func heal(amount: int) -> void:
 	var new_hp = hp + amount
 	hp = clampi(new_hp, 0, max_hp)
 	hp_changed.emit(hp)
-	# TODO effect?
+	add_child(heal_burst.instantiate())
 
 func get_aim_position() -> Vector2:
 	return aim_point.global_position

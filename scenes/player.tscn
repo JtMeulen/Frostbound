@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bkyju8jr2odkw" path="res://assets/player/cape.png" id="2_dw050"]
 [ext_resource type="Script" uid="uid://b5q6edshrux1f" path="res://scripts/recourses/sword_data.gd" id="3_a8ls1"]
 [ext_resource type="Texture2D" uid="uid://i8686d2j745a" path="res://assets/player/foot_back.png" id="3_b26j0"]
+[ext_resource type="PackedScene" uid="uid://cbgjy876p1eqn" path="res://scenes/effects/heal_burst.tscn" id="3_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://cxgenejxuqvlh" path="res://assets/player/foot_front.png" id="4_n7ghd"]
 [ext_resource type="Resource" uid="uid://d32nsjrj4j6g8" path="res://scripts/recourses/sword_1.tres" id="4_qfm1y"]
 [ext_resource type="Resource" uid="uid://diyvuksiwwh1j" path="res://scripts/recourses/sword_2.tres" id="5_fulsm"]
@@ -333,6 +334,7 @@ collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_smehm")
 grip_rune = ExtResource("2_d2wvv")
+heal_burst = ExtResource("3_qfm1y")
 swords = Array[ExtResource("3_a8ls1")]([ExtResource("4_qfm1y"), ExtResource("5_fulsm"), ExtResource("6_4r5pv"), ExtResource("7_60mlk")])
 
 [node name="Camera" type="Camera2D" parent="." unique_id=215010835]
