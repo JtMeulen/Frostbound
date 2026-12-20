@@ -2,8 +2,7 @@ extends Interactable
 
 @export var story_flag: Story.Flags
 @export var brazier_lit_tex: Texture2D
-@onready var flame_sprite: AnimatedSprite2D = $Flame
-@onready var flame_light: PointLight2D = $PointLight2D
+@onready var flame: AnimatedSprite2D = $Flame
 
 var is_active := false
 
@@ -17,15 +16,10 @@ func _ready() -> void:
 
 func _turn_on_brazier() -> void:
 	sprite.texture = brazier_lit_tex
-	flame_sprite.visible = true
-	flame_sprite.play()
-	flame_light.enabled = true
+	flame.visible = true
 
 func handle_interaction() -> void:
-	if is_active:
-		print("Brazier is already active")
-		return
-
 	_turn_on_brazier()
 	Story.set_flag(story_flag)
 	is_active = true
+	disable_interaction()
