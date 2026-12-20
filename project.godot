@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Game="*uid://ctmcb0kqwucb"
 TimeManager="*uid://y4p3lqumdpuf"
 Story="*uid://ck484olc4bnau"
+Dialog="*uid://ct21n35od7xmv"
 
 [display]
 

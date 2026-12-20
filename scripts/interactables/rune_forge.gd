@@ -18,15 +18,23 @@ func _ready() -> void:
 
 func handle_interaction():
 	if _is_forge_lit:
-		print("Forge is already lit")
+		Dialog.start(["Nothing happens."])
 		return
 	if not _brazier_1_lit or not _brazier_2_lit:
-		print("Activate both braziers first")
+		Dialog.start(["Light both braziers first."])
 		return
 
 	_light_forge()
 	_is_forge_lit = true
 	Story.set_flag(Story.Flags.FORGE_USED)
+	
+	Dialog.start([
+		"You've lit the forge, warrior of the night.", 
+		"You will be rewarded with a sword worthy of collecting souls.",
+		"Go forth through the gate, and find your next objective in Emberhold.",
+		"Do not let the Night King wait."
+	])
+	await Dialog.finished
 	player.equip_sword(1)
 
 func _handle_story_update() -> void:

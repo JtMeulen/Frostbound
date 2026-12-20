@@ -14,6 +14,10 @@ func _ready() -> void:
 	interaction_zone.body_exited.connect(_player_exited)
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Making sure that interacting does not collide with dialog
+	if Dialog.is_active: return
+	await get_tree().process_frame
+	
 	if event.is_action_pressed("interact") and _is_player_inside:
 		handle_interaction()
 
