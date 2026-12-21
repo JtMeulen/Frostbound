@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dqj8o5play4ur"]
 
 [node name="Dialog" type="CanvasLayer" unique_id=1731254985]
-visible = false
 
 [node name="DialogBox" type="PanelContainer" parent="." unique_id=1027191965]
 propagate_maximum_size = false
@@ -10,17 +9,39 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -300.75
+offset_left = -369.75
 offset_top = -213.0
-offset_right = 300.75
-offset_bottom = -58.0
+offset_right = 370.0
+offset_bottom = -50.720276
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
-metadata/_edit_lock_ = true
 
-[node name="Text" type="RichTextLabel" parent="DialogBox" unique_id=577575622]
+[node name="Row" type="HBoxContainer" parent="DialogBox" unique_id=240844657]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Portrait" type="TextureRect" parent="DialogBox/Row" unique_id=1242501448]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Col" type="VBoxContainer" parent="DialogBox/Row" unique_id=1239486661]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="DialogBox/Row/Col" unique_id=478497205]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Text" type="RichTextLabel" parent="DialogBox/Row/Col" unique_id=577575622]
+layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
+text = "
+"
 scroll_active = false
 visible_characters_behavior = 1

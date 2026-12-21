@@ -21,6 +21,8 @@ extends Node
 
 @onready var dialog_scene: CanvasLayer = preload("res://scenes/hud/dialog.tscn").instantiate()
 var text: RichTextLabel
+var name_label: Label
+var portrait: TextureRect
 
 signal finished
 
@@ -33,8 +35,10 @@ var _typing_tween: Tween
 func _ready() -> void:
 	add_child(dialog_scene)
 	dialog_scene.visible = false
-	
-	text = dialog_scene.get_node("DialogBox/Text")
+
+	text = dialog_scene.get_node("DialogBox/Row/Col/Text")
+	name_label = dialog_scene.get_node("DialogBox/Row/Col/Name")
+	portrait = dialog_scene.get_node("DialogBox/Row/Portrait")
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_active or not event.is_action_pressed("interact"):
