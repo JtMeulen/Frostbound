@@ -115,4 +115,3 @@ attack_range = 90.0
 
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
 position = Vector2(596, 1702)
-speed = 800.0

@@ -1,6 +1,6 @@
 class_name Player extends CharacterBody2D
 
-@export var speed := 300.0
+@export var speed := 400.0
 @export var max_hp := 100
 @export var hit_color := Color(6.17, 0.0, 0.0)
 @export var grip_cooldown := 3.0

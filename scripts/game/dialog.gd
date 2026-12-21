@@ -25,6 +25,7 @@ var name_label: Label
 var portrait: TextureRect
 
 signal finished
+signal _unit_finished   # private: one unit (speaker block) is done
 
 var is_active := false
 var _lines := []
@@ -61,32 +62,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		_type_line()
 		return
 	else:
-		is_active = false
-		dialog_scene.visible = false
-		portrait.visible = false
-		portrait.texture = null
-		name_label.visible = false
-		name_label.text = ""
-		_current_line = 0
-		_lines = []
-		finished.emit()
+		_unit_finished.emit()
 
-# TODO improve lines type
-func start(dialog: Dictionary) -> void:
-	if is_active or dialog.get("lines", []).size() == 0: return
+func start(id: String) -> void:
+	if is_active: return
+	if not Dialogs.CONVOS.has(id):
+		push_error("Unknown dialog id: " + id)
+		return
 
-	_current_line = 0
-	_lines = dialog.get("lines", [])
-	if dialog.has("name"):
-		name_label.visible = true
-		name_label.text = dialog.get("name")
-	if dialog.has("portrait"):
-		var tex: Texture2D = PORTRAITS.get(dialog.get("portrait"))
-		portrait.visible = tex != null
-		portrait.texture = tex
 	is_active = true
 	dialog_scene.visible = true
-	_type_line()
+	for unit in Dialogs.CONVOS[id]:
+		_show_unit(unit)
+		await _unit_finished
+	_close()
+	finished.emit()
 
 func _type_line() -> void:
 	_is_typing = true
@@ -100,3 +90,23 @@ func _type_line() -> void:
 		text.get_parsed_text().length() * 0.03
 	)
 	_typing_tween.finished.connect(func(): _is_typing = false)
+
+func _show_unit(unit: Dictionary) -> void:
+	_current_line = 0
+	_lines = unit.get("lines", [])
+
+	var name: String = unit.get("name", "")
+	name_label.text = name
+	name_label.visible = name != ""
+
+	var tex: Texture2D = PORTRAITS.get(unit.get("portrait", ""))
+	portrait.texture = tex
+	portrait.visible = tex != null
+
+	_type_line()
+
+func _close() -> void:
+	is_active = false
+	dialog_scene.visible = false
+	_lines = []
+	_current_line = 0
