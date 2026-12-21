@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
 [ext_resource type="PackedScene" uid="uid://dk503pspi0ej2" path="res://scenes/interactables/health_pickup.tscn" id="14_gymtb"]
+[ext_resource type="PackedScene" uid="uid://cyxuki86hwatv" path="res://scenes/npcs/skrit.tscn" id="15_opuwy"]
 
 [node name="Demo_level" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -99,7 +100,7 @@ chase_range = 600.0
 attack_range = 90.0
 
 [node name="Archer" parent="Enemies" unique_id=1013600755 instance=ExtResource("5_q0ote")]
-position = Vector2(2377, 1530)
+position = Vector2(1112, 1542)
 
 [node name="Ghoul" parent="Enemies" unique_id=1592554846 instance=ExtResource("6_41bnu")]
 position = Vector2(1640, 433)
@@ -113,5 +114,11 @@ speed = 130.0
 chase_range = 600.0
 attack_range = 90.0
 
+[node name="NPCs" type="Node2D" parent="." unique_id=961935993]
+y_sort_enabled = true
+
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
-position = Vector2(596, 1702)
+position = Vector2(2682, 1745)
+
+[node name="Skrit" parent="." unique_id=1451604475 instance=ExtResource("15_opuwy")]
+position = Vector2(2611, 1475)

@@ -17,18 +17,15 @@ func _ready() -> void:
 		_light_forge()
 
 func handle_interaction():
-	if _is_forge_lit:
-		Dialog.start("rune_forge_done")
-		return
-	if not _brazier_1_lit or not _brazier_2_lit:
-		Dialog.start("rune_forge_not_ready")
+	if not _brazier_1_lit or not _brazier_2_lit or _is_forge_lit:
+		Dialog.start("general_nothing_happens")
 		return
 
 	_light_forge()
 	_is_forge_lit = true
 	Story.set_flag(Story.Flags.FORGE_USED)
 	
-	Dialog.start("rune_forge_used")
+	Dialog.start("rune_forge_activate")
 	await Dialog.finished
 	player.equip_sword(1)
 

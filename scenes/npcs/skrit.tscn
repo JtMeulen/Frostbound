@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cyxuki86hwatv"]
+
+[ext_resource type="PackedScene" uid="uid://dergk7klfnidd" path="res://scenes/npcs/npc.tscn" id="1_yfiig"]
+[ext_resource type="Texture2D" uid="uid://b4ruokac0q754" path="res://assets/npc/skrit.png" id="2_eoket"]
+[ext_resource type="Texture2D" uid="uid://bdswli55v6a67" path="res://assets/npc/skrit_talk.png" id="3_dbjyq"]
+
+[node name="Skrit" unique_id=1172081672 instance=ExtResource("1_yfiig")]
+dialog_id = "skrit_intro"
+idle_tex = ExtResource("2_eoket")
+talk_tex = ExtResource("3_dbjyq")
+
+[node name="Sprite2D" parent="." index="0" unique_id=241926552]
+texture = ExtResource("2_eoket")

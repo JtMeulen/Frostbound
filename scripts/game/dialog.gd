@@ -1,22 +1,3 @@
-# ---------------------------------------------------------------
-# BBCODE CHEAT SHEET (RichTextLabel needs bbcode_enabled = true)
-#
-# Style
-#   [b]bold[/b]  [i]italic[/i]  [u]underline[/u]  [s]strike[/s]
-#   [color=#ff5555]hex[/color]  [color=red]named[/color]
-#   [font_size=36]big[/font_size]
-#   [center]centered[/center]  [right]right aligned[/right]
-#   [outline_size=4][outline_color=#000000]outlined[/outline_color][/outline_size]
-#   [bgcolor=#40000080]highlight[/bgcolor]
-#
-# Effects
-#   [shake rate=20 level=5]scared or angry[/shake]
-#   [wave amp=30 freq=5]dreamy or ghostly[/wave]
-#   [tornado radius=3 freq=2]chaotic[/tornado]
-#   [pulse freq=1.0 color=#ffffff40]glowing[/pulse]
-#   [rainbow freq=0.3 sat=0.8 val=1]magic[/rainbow]
-#   [fade start=4 length=14]fading out[/fade]
-# ---------------------------------------------------------------
 extends Node
 
 @onready var dialog_scene: CanvasLayer = preload("res://scenes/hud/dialog.tscn").instantiate()
@@ -95,13 +76,13 @@ func _show_unit(unit: Dictionary) -> void:
 	_current_line = 0
 	_lines = unit.get("lines", [])
 
-	var name: String = unit.get("name", "")
-	name_label.text = name
-	name_label.visible = name != ""
+	var _name: String = unit.get("name", "")
+	name_label.text = _name
+	name_label.visible = _name != ""
 
-	var tex: Texture2D = PORTRAITS.get(unit.get("portrait", ""))
-	portrait.texture = tex
-	portrait.visible = tex != null
+	var _tex: Texture2D = PORTRAITS.get(unit.get("portrait", ""))
+	portrait.texture = _tex
+	portrait.visible = _tex != null
 
 	_type_line()
 
