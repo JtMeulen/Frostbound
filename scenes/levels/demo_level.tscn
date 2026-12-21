@@ -93,7 +93,7 @@ heal_amount = 20
 y_sort_enabled = true
 
 [node name="Ghoul3" parent="Enemies" unique_id=1041922160 instance=ExtResource("6_41bnu")]
-position = Vector2(2676, 1297)
+position = Vector2(835, 1589)
 speed = 130.0
 chase_range = 600.0
 attack_range = 90.0

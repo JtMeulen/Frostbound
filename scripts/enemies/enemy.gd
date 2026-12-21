@@ -23,7 +23,7 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD }
 @onready var base_scale := absf(visual.scale.x)
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 
-var hp: int;
+var hp: int
 var state = State.IDLE
 var cooldown_left := 0.0
 
@@ -36,6 +36,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if player == null: return
+	if Dialog.is_active: 
+		state = State.IDLE
+		return
 
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
 

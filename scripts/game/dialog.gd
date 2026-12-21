@@ -1,7 +1,7 @@
 extends Node
 
 @onready var dialog_scene: CanvasLayer = preload("res://scenes/hud/dialog.tscn").instantiate()
-@onready var text: RichTextLabel
+var text: RichTextLabel
 
 signal finished
 

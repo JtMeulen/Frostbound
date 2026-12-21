@@ -43,6 +43,11 @@ func _ready() -> void:
 	equip_sword(0)
 
 func _physics_process(delta: float) -> void:
+	if Dialog.is_active:
+		velocity = Vector2.ZERO
+		anim.play("idle")
+		return
+	
 	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)
 	var direction := Input.get_vector("left","right","up","down")
 	velocity = direction * speed
