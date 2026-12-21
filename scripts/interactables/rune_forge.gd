@@ -18,22 +18,22 @@ func _ready() -> void:
 
 func handle_interaction():
 	if _is_forge_lit:
-		Dialog.start(["Nothing happens."])
+		Dialog.start({lines = ["Nothing happens."]})
 		return
 	if not _brazier_1_lit or not _brazier_2_lit:
-		Dialog.start(["Light both braziers first."])
+		Dialog.start({lines = ["The Rune Forge will not work untill you've lit both braziers."], portrait = "skrit", name = "Skrit"})
 		return
 
 	_light_forge()
 	_is_forge_lit = true
 	Story.set_flag(Story.Flags.FORGE_USED)
 	
-	Dialog.start([
+	Dialog.start({lines = [
 		"You've lit the forge, warrior of the night.", 
 		"You will be rewarded with a sword worthy of collecting souls.",
 		"Go forth through the gate, and find your next objective in [color=#e6a345]Emberhold[/color].",
 		"Do not let the Night King wait."
-	])
+	], portrait = "skrit", name = "Skrit"})
 	await Dialog.finished
 	player.equip_sword(1)
 

@@ -32,6 +32,12 @@ var _current_line := 0
 var _is_typing := false
 var _typing_tween: Tween
 
+const PORTRAITS := {
+	"skrit": preload("res://assets/portraits/skrit_portrait.png"),
+	"wren": preload("res://assets/portraits/wren_portrait.png"),
+	"vael": preload("res://assets/portraits/vael_portrait.png"),
+}
+
 func _ready() -> void:
 	add_child(dialog_scene)
 	dialog_scene.visible = false
@@ -57,16 +63,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		is_active = false
 		dialog_scene.visible = false
+		portrait.visible = false
+		portrait.texture = null
+		name_label.visible = false
+		name_label.text = ""
 		_current_line = 0
 		_lines = []
 		finished.emit()
 
 # TODO improve lines type
-func start(lines: Array) -> void:
-	if is_active or lines.size() == 0: return
+func start(dialog: Dictionary) -> void:
+	if is_active or dialog.get("lines", []).size() == 0: return
 
 	_current_line = 0
-	_lines = lines
+	_lines = dialog.get("lines", [])
+	if dialog.has("name"):
+		name_label.visible = true
+		name_label.text = dialog.get("name")
+	if dialog.has("portrait"):
+		var tex: Texture2D = PORTRAITS.get(dialog.get("portrait"))
+		portrait.visible = tex != null
+		portrait.texture = tex
 	is_active = true
 	dialog_scene.visible = true
 	_type_line()

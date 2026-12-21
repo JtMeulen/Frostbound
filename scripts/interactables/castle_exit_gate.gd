@@ -10,7 +10,7 @@ func handle_interaction() -> void:
 	var _is_forge_used := Story.has_flag(Story.Flags.FORGE_USED)
 	
 	if not _is_forge_used:
-		Dialog.start(["You need to use the forge to equip your frost sword first"])
+		Dialog.start({lines = ["You need to use the forge to equip your frost sword first"]})
 		return
 	
 	disable_interaction()
