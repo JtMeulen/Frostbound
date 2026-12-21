@@ -23,3 +23,4 @@ metadata/_edit_lock_ = true
 layout_mode = 2
 bbcode_enabled = true
 scroll_active = false
+visible_characters_behavior = 1

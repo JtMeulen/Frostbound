@@ -31,7 +31,7 @@ func handle_interaction():
 	Dialog.start([
 		"You've lit the forge, warrior of the night.", 
 		"You will be rewarded with a sword worthy of collecting souls.",
-		"Go forth through the gate, and find your next objective in Emberhold.",
+		"Go forth through the gate, and find your next objective in [color=#e6a345]Emberhold[/color].",
 		"Do not let the Night King wait."
 	])
 	await Dialog.finished

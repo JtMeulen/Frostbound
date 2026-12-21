@@ -1,3 +1,22 @@
+# ---------------------------------------------------------------
+# BBCODE CHEAT SHEET (RichTextLabel needs bbcode_enabled = true)
+#
+# Style
+#   [b]bold[/b]  [i]italic[/i]  [u]underline[/u]  [s]strike[/s]
+#   [color=#ff5555]hex[/color]  [color=red]named[/color]
+#   [font_size=36]big[/font_size]
+#   [center]centered[/center]  [right]right aligned[/right]
+#   [outline_size=4][outline_color=#000000]outlined[/outline_color][/outline_size]
+#   [bgcolor=#40000080]highlight[/bgcolor]
+#
+# Effects
+#   [shake rate=20 level=5]scared or angry[/shake]
+#   [wave amp=30 freq=5]dreamy or ghostly[/wave]
+#   [tornado radius=3 freq=2]chaotic[/tornado]
+#   [pulse freq=1.0 color=#ffffff40]glowing[/pulse]
+#   [rainbow freq=0.3 sat=0.8 val=1]magic[/rainbow]
+#   [fade start=4 length=14]fading out[/fade]
+# ---------------------------------------------------------------
 extends Node
 
 @onready var dialog_scene: CanvasLayer = preload("res://scenes/hud/dialog.tscn").instantiate()
@@ -8,6 +27,8 @@ signal finished
 var is_active := false
 var _lines := []
 var _current_line := 0
+var _is_typing := false
+var _typing_tween: Tween
 
 func _ready() -> void:
 	add_child(dialog_scene)
@@ -19,10 +40,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_active or not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
-
+	
+	if _is_typing:
+		_typing_tween.kill()
+		text.visible_ratio = 1
+		_is_typing = false
+		return
 	if _current_line < _lines.size() - 1:
 		_current_line += 1
-		text.text = _lines[_current_line]
+		_type_line()
 		return
 	else:
 		is_active = false
@@ -39,4 +65,17 @@ func start(lines: Array) -> void:
 	_lines = lines
 	is_active = true
 	dialog_scene.visible = true
+	_type_line()
+
+func _type_line() -> void:
+	_is_typing = true
+	text.visible_ratio = 0
 	text.text = _lines[_current_line]
+	_typing_tween = create_tween()
+	_typing_tween.tween_property(
+		text, 
+		"visible_ratio", 
+		1, 
+		text.get_parsed_text().length() * 0.03
+	)
+	_typing_tween.finished.connect(func(): _is_typing = false)

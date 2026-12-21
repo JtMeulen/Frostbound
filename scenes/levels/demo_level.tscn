@@ -86,20 +86,20 @@ position = Vector2(563, 1318)
 position = Vector2(1776, 944)
 
 [node name="HealthPickup" parent="Interactables" unique_id=953464577 instance=ExtResource("14_gymtb")]
-position = Vector2(338, 1767)
+position = Vector2(1407, 490)
 heal_amount = 20
 
 [node name="Enemies" type="Node2D" parent="." unique_id=872503996]
 y_sort_enabled = true
 
 [node name="Ghoul3" parent="Enemies" unique_id=1041922160 instance=ExtResource("6_41bnu")]
-position = Vector2(835, 1589)
+position = Vector2(2083, 298)
 speed = 130.0
 chase_range = 600.0
 attack_range = 90.0
 
 [node name="Archer" parent="Enemies" unique_id=1013600755 instance=ExtResource("5_q0ote")]
-position = Vector2(2732, 1536)
+position = Vector2(2377, 1530)
 
 [node name="Ghoul" parent="Enemies" unique_id=1592554846 instance=ExtResource("6_41bnu")]
 position = Vector2(1640, 433)
