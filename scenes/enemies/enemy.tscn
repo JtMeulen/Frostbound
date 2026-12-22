@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn4bgi84lkr41"]
 
 [ext_resource type="Script" uid="uid://b72snehtcucrd" path="res://scripts/enemies/enemy.gd" id="1_7p1mj"]
+[ext_resource type="PackedScene" uid="uid://4xi7ui0ux8f6" path="res://scenes/effects/hit_point_marker.tscn" id="2_38ino"]
 [ext_resource type="Texture2D" uid="uid://b2ql38fumijmi" path="res://assets/enemies/shadow.png" id="2_md0e3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
@@ -18,6 +19,7 @@ collision_layer = 4
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_7p1mj")
+hit_point_marker = ExtResource("2_38ino")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1962016400]
 position = Vector2(0.75, 77.25)
@@ -47,3 +49,6 @@ position = Vector2(100.5, 0.4999981)
 shape = SubResource("RectangleShape2D_md0e3")
 disabled = true
 debug_color = Color(0.8815227, 0.17720652, 0.70761025, 0.41960785)
+
+[node name="HitPointMarker_Aim" type="Marker2D" parent="." unique_id=452609309]
+position = Vector2(-1.3333334, -78.66667)

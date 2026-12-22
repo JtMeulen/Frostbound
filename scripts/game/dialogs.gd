@@ -24,7 +24,7 @@ const CONVOS := {
 		name = "Skrit", portrait = "skrit",
 		lines = [
 			"Awake, then. The raising took, this time.",
-			"The master waits in the [color=#e6a345]West Room[/color]. Go quickly. His patience is thinner than your bones.",
+			"The master waits in the [color=gold]West Room[/color]. Go quickly. His patience is thinner than your bones.",
 		],
 	}],
 	"rune_forge_activate": [
@@ -43,7 +43,7 @@ const CONVOS := {
 		{
 			name = "Pale King", portrait = "king_shrouded",
 			lines = [
-				"Pass the gate. Your next task waits in [color=#e6a345]Emberhold[/color].",
+				"Pass the gate. Your next task waits in [color=gold]Emberhold[/color].",
 				"Do [shake rate=20 level=5]NOT[/shake] disappoint me.",
 			],
 		},
@@ -53,14 +53,14 @@ const CONVOS := {
 		lines = [
 			"Risen. Good. Do not mistake that for a gift.",
 			"The pain will pass, as will your memory of dying. Both are unimportant.",
-			"The king wants the [color=#e6a345]rune forge[/color] awake. Light the braziers in this hall.",
+			"The king wants the [color=gold]rune forge[/color] awake. Light the braziers in this hall.",
 		],
 	}],
 	"ser_brannoc_repeat": [{
 		name = "Ser Brannoc", portrait = "death_knight",
 		lines = [
 			"Cold. You waste the king's time.",
-			"[color=#e6a345]Every brazier[/color]. Not only the near ones.",
+			"[color=gold]Every brazier[/color]. Not only the near ones.",
 		],
 	}],
 	"ser_brannoc_done": [{

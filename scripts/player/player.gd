@@ -8,6 +8,7 @@ class_name Player extends CharacterBody2D
 @export var grip_cone_degrees := 160.0
 @export var grip_rune: PackedScene;
 @export var heal_burst: PackedScene
+@export var hit_point_marker: PackedScene
 @export var swords: Array[SwordData]
 
 @onready var visual: Node2D = $Visual
@@ -21,6 +22,7 @@ class_name Player extends CharacterBody2D
 @onready var sword_tex: Sprite2D = $Visual/Sword
 @onready var sword_hitbox: Area2D = $Visual/SwordHitBox;
 @onready var grip_raycast: RayCast2D = $GripRayCast
+@onready var hitpoint_marker_aim: Marker2D = $HitPointMarker_Aim
 
 signal hp_changed(new_value)
 
@@ -169,7 +171,11 @@ func _has_line_of_sight(enemy: Node2D) -> bool:
 
 func take_damage(amount: int) -> void:
 	if isInvulnerable: return
-	print("recieved damage: ", amount)
+
+	var hpm := hit_point_marker.instantiate()
+	hpm.position = hitpoint_marker_aim.global_position
+	hpm.set_amount(amount, false)
+	get_tree().current_scene.add_child(hpm)
 
 	isInvulnerable = true
 	# flash to a set color and fade back

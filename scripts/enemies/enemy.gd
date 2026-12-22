@@ -14,11 +14,13 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD }
 @export var hurt_tex: Texture2D
 @export var attack_tex: Texture2D
 @export var windup_tex: Texture2D
+@export var hit_point_marker: PackedScene
 
 @onready var sprite: Sprite2D = $Visual/Sprite
 @onready var visual: Node2D = $Visual
 @onready var attack_hitbox: Area2D = $Visual/AttackHitBox
 @onready var attack_hitbox_shape: CollisionShape2D = $Visual/AttackHitBox/CollisionShape2D
+@onready var hitpoint_marker_aim: Marker2D = $HitPointMarker_Aim
 
 @onready var base_scale := absf(visual.scale.x)
 @onready var player: Player = get_tree().get_first_node_in_group("player")
@@ -90,10 +92,17 @@ func _chase(to_player: Vector2) -> void:
 	velocity = to_player.normalized() * speed
 	move_and_slide()
 
-func take_damage(amount: int, _is_crit := false) -> void:
-	TimeManager.hit_freeze()
+func take_damage(amount: int, is_crit := false) -> void:
 	state = State.HURT
 	sprite.texture = hurt_tex
+	
+	TimeManager.hit_freeze()
+
+	var hpm := hit_point_marker.instantiate()
+	hpm.position = hitpoint_marker_aim.global_position
+	hpm.set_amount(amount, is_crit)
+	get_tree().current_scene.add_child(hpm)
+	
 	hp -= amount
 
 	if hp <= 0:
