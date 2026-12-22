@@ -51,8 +51,8 @@ func _physics_process(delta: float) -> void:
 		anim.play("idle")
 		return
 	
-	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)
-	if grip_cooldown_left > 0.0 and grip_cooldown_left < grip_cooldown:
+	if grip_cooldown_left > 0.0:
+		grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)
 		grip_cooldown_changed.emit()
 	var direction := Input.get_vector("left","right","up","down")
 	velocity = direction * speed
