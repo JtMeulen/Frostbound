@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b72snehtcucrd" path="res://scripts/enemies/enemy.gd" id="1_7p1mj"]
 [ext_resource type="PackedScene" uid="uid://4xi7ui0ux8f6" path="res://scenes/effects/hit_point_marker.tscn" id="2_38ino"]
 [ext_resource type="Texture2D" uid="uid://b2ql38fumijmi" path="res://assets/enemies/shadow.png" id="2_md0e3"]
+[ext_resource type="Texture2D" uid="uid://cpab3amtihxbq" path="res://assets/ui/enemy_bar_under.png" id="4_lu5c6"]
+[ext_resource type="Texture2D" uid="uid://ig8ix4garovs" path="res://assets/ui/enemy_bar_fill.png" id="5_nb6gf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
 size = Vector2(112.5, 39.5)
@@ -51,4 +53,14 @@ disabled = true
 debug_color = Color(0.8815227, 0.17720652, 0.70761025, 0.41960785)
 
 [node name="HitPointMarker_Aim" type="Marker2D" parent="." unique_id=452609309]
-position = Vector2(-1.3333334, -78.66667)
+position = Vector2(0, -108)
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1810519797]
+offset_left = -41.333332
+offset_top = -109.333374
+offset_right = 40.000004
+offset_bottom = -93.333374
+value = 5.0
+texture_under = ExtResource("4_lu5c6")
+texture_progress = ExtResource("5_nb6gf")
+texture_progress_offset = Vector2(4, 3)

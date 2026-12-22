@@ -22,3 +22,10 @@ windup_tex = ExtResource("5_bwnnb")
 
 [node name="Sprite" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="0" unique_id=1820700125]
 texture = ExtResource("2_v81jn")
+
+[node name="HitPointMarker_Aim" parent="." index="3" unique_id=452609309]
+position = Vector2(0, -130.66669)
+
+[node name="HealthBar" parent="." index="4" unique_id=1810519797]
+offset_top = -133.3334
+offset_bottom = -117.333405

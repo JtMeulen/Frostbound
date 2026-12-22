@@ -31,3 +31,10 @@ texture = ExtResource("2_c85qa")
 
 [node name="ArrowSpawnPoint" type="Marker2D" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="3" unique_id=1476038204]
 position = Vector2(78.666664, 22.666668)
+
+[node name="HitPointMarker_Aim" parent="." index="3" unique_id=452609309]
+position = Vector2(0, -130.66669)
+
+[node name="HealthBar" parent="." index="4" unique_id=1810519797]
+offset_top = -133.33339
+offset_bottom = -117.33339

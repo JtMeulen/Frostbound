@@ -21,6 +21,7 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD }
 @onready var attack_hitbox: Area2D = $Visual/AttackHitBox
 @onready var attack_hitbox_shape: CollisionShape2D = $Visual/AttackHitBox/CollisionShape2D
 @onready var hitpoint_marker_aim: Marker2D = $HitPointMarker_Aim
+@onready var health_bar: TextureProgressBar = $HealthBar
 
 @onready var base_scale := absf(visual.scale.x)
 @onready var player: Player = get_tree().get_first_node_in_group("player")
@@ -31,6 +32,8 @@ var cooldown_left := 0.0
 
 func _ready() -> void:
 	hp = max_hp
+	health_bar.max_value = max_hp
+	health_bar.value = hp
 	sprite.texture = idle_tex
 	attack_hitbox_shape.disabled = true
 	attack_hitbox.area_entered.connect(_on_attack_hit)
@@ -104,7 +107,8 @@ func take_damage(amount: int, is_crit := false) -> void:
 	get_tree().current_scene.add_child(hpm)
 	
 	hp -= amount
-
+	health_bar.value = hp #TODO maybe tween this value
+	
 	if hp <= 0:
 		state = State.DEAD
 		queue_free()
