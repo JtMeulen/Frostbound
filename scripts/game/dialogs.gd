@@ -23,8 +23,9 @@ const CONVOS := {
 	"skrit_intro": [{
 		name = "Skrit", portrait = "skrit",
 		lines = [
-			"Awake, then. The raising took, this time.",
-			"The master waits in the [color=gold]West Room[/color]. Go quickly. His patience is thinner than your bones.",
+			"Awake, then. The raising worked, this time.",
+			"The master waits in the [color=gold]West Room[/color].",
+			"Go quickly. His patience is thinner than your bones.",
 		],
 	}],
 	"rune_forge_activate": [

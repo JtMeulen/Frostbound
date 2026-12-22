@@ -25,6 +25,7 @@ class_name Player extends CharacterBody2D
 @onready var hitpoint_marker_aim: Marker2D = $HitPointMarker_Aim
 
 signal hp_changed(new_value)
+signal grip_cooldown_changed
 
 var facing := Vector2.RIGHT
 var isAttacking := false
@@ -51,6 +52,8 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	grip_cooldown_left = maxf(grip_cooldown_left - delta, 0.0)
+	if grip_cooldown_left > 0.0 and grip_cooldown_left < grip_cooldown:
+		grip_cooldown_changed.emit()
 	var direction := Input.get_vector("left","right","up","down")
 	velocity = direction * speed
 	move_and_slide()
