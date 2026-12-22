@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cyrtycwk8y8x"]
+
+[ext_resource type="PackedScene" uid="uid://dergk7klfnidd" path="res://scenes/npcs/npc.tscn" id="1_urkue"]
+[ext_resource type="Texture2D" uid="uid://oq4idb6c43t3" path="res://assets/npc/death_knight.png" id="2_61mbg"]
+[ext_resource type="Script" uid="uid://b3iimtlxj4enh" path="res://scripts/npcs/ser_brannoc.gd" id="2_urkue"]
+
+[node name="SerBrannoc" unique_id=1172081672 instance=ExtResource("1_urkue")]
+script = ExtResource("2_urkue")
+dialog_id = "ser_brannoc_intro"
+
+[node name="Sprite2D" parent="." index="0" unique_id=241926552]
+position = Vector2(1, -99)
+texture = ExtResource("2_61mbg")
+
+[node name="Label" parent="." index="3" unique_id=2055194277]
+offset_left = -60.0
+offset_top = -249.0
+offset_right = 58.0
+offset_bottom = -216.0

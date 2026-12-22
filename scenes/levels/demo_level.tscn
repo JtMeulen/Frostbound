@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
 [ext_resource type="PackedScene" uid="uid://dk503pspi0ej2" path="res://scenes/interactables/health_pickup.tscn" id="14_gymtb"]
 [ext_resource type="PackedScene" uid="uid://cyxuki86hwatv" path="res://scenes/npcs/skrit.tscn" id="15_opuwy"]
+[ext_resource type="Texture2D" uid="uid://oq4idb6c43t3" path="res://assets/npc/death_knight.png" id="16_fiysb"]
+[ext_resource type="PackedScene" uid="uid://cyrtycwk8y8x" path="res://scenes/npcs/ser_brannoc.tscn" id="16_we7ct"]
+[ext_resource type="Texture2D" uid="uid://c4568d184qla4" path="res://assets/npc/death_knight_talk.png" id="17_wfap3"]
 
 [node name="Demo_level" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -74,11 +77,11 @@ position = Vector2(2040, 1696)
 y_sort_enabled = true
 
 [node name="Brazier2" parent="Interactables" unique_id=2070444352 instance=ExtResource("12_3teai")]
-position = Vector2(916, 1406)
+position = Vector2(887, 1341)
 story_flag = 2
 
 [node name="Brazier" parent="Interactables" unique_id=768054804 instance=ExtResource("12_3teai")]
-position = Vector2(267, 1415)
+position = Vector2(267, 1324)
 
 [node name="RuneForge" parent="Interactables" unique_id=1172081672 instance=ExtResource("11_41bnu")]
 position = Vector2(563, 1318)
@@ -117,8 +120,13 @@ attack_range = 90.0
 [node name="NPCs" type="Node2D" parent="." unique_id=961935993]
 y_sort_enabled = true
 
+[node name="Skrit" parent="NPCs" unique_id=1451604475 instance=ExtResource("15_opuwy")]
+position = Vector2(2611, 1475)
+
+[node name="SerBrannoc" parent="NPCs" unique_id=960452949 instance=ExtResource("16_we7ct")]
+position = Vector2(692, 1546)
+idle_tex = ExtResource("16_fiysb")
+talk_tex = ExtResource("17_wfap3")
+
 [node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
 position = Vector2(2682, 1745)
-
-[node name="Skrit" parent="." unique_id=1451604475 instance=ExtResource("15_opuwy")]
-position = Vector2(2611, 1475)

@@ -8,6 +8,7 @@ class_name NPC extends StaticBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var label: Label = $Label
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var base_scale := sprite.scale
 
 var _is_player_inside := false
 
@@ -33,10 +34,14 @@ func _player_entered(_body) -> void:
 func _player_exited(_body) -> void:
 	_is_player_inside = false
 	label.visible = false
+	
+# Override this in a extension class to use different id's
+func use_dialog_id() -> String:
+	return dialog_id
 
 func handle_interaction():
 	sprite.texture = talk_tex
-	Dialog.start(dialog_id)
+	Dialog.start(use_dialog_id())
 	await Dialog.finished
 	sprite.texture = idle_tex
 	

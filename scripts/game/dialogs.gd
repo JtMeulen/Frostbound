@@ -21,43 +21,55 @@ class_name Dialogs
 
 const CONVOS := {
 	"skrit_intro": [{
+		name = "Skrit", portrait = "skrit",
 		lines = [
-			"Finally awake!",
-			"My master is waiting for you in the [color=#e6a345]West Room[/color]."
-			], 
-		portrait = "skrit", 
-		name = "Skrit"
+			"Awake, then. The raising took, this time.",
+			"The master waits in the [color=#e6a345]West Room[/color]. Go quickly. His patience is thinner than your bones.",
+		],
 	}],
 	"rune_forge_activate": [
 		{
+			name = "Pale King", portrait = "king_shrouded",
 			lines = [
-				"You've lit the forge, warrior of the night.", 
-				"You will be rewarded with a sword worthy of collecting souls.",
-			], 
-			#portrait = "Night King", 
-			name = "Night King"
+				"The forge burns again.",
+				"Your first act pleases me, [i]warrior of the night[/i].",
+				"A blade worthy of reaping souls will be yours.",
+			],
 		},
 		{
-			lines = [
-				"...",
-				"What is expected of me?"
-			], 
-			portrait = "vael", 
-			name = "Vael"
+			name = "Vael", portrait = "vael",
+			lines = ["...", "What do you require of me, my king?"],
 		},
 		{
+			name = "Pale King", portrait = "king_shrouded",
 			lines = [
-				"Go forth through the gate, and find your next objective in [color=#e6a345]Emberhold[/color].",
-				"Do [shake rate=20 level=5]NOT[/shake] dissappoint me!"
-			], 
-			#portrait = "Night King", 
-			name = "Night King"
+				"Pass the gate. Your next task waits in [color=#e6a345]Emberhold[/color].",
+				"Do [shake rate=20 level=5]NOT[/shake] disappoint me.",
+			],
 		},
 	],
-	"castle_exit_gate": [
-		{lines = ["This gate is locked."]}
-	],
-	"general_nothing_happens": [{
-		lines = ["Nothing happens."]
+	"ser_brannoc_intro": [{
+		name = "Ser Brannoc", portrait = "death_knight",
+		lines = [
+			"Risen. Good. Do not mistake that for a gift.",
+			"The pain will pass, as will your memory of dying. Both are unimportant.",
+			"The king wants the [color=#e6a345]rune forge[/color] awake. Light the braziers in this hall.",
+		],
 	}],
+	"ser_brannoc_repeat": [{
+		name = "Ser Brannoc", portrait = "death_knight",
+		lines = [
+			"Cold. You waste the king's time.",
+			"[color=#e6a345]Every brazier[/color]. Not only the near ones.",
+		],
+	}],
+	"ser_brannoc_done": [{
+		name = "Ser Brannoc", portrait = "death_knight",
+		lines = [
+			"The forge answers. You are useful after all.",
+			"Obey the king's orders.",
+		],
+	}],
+	"castle_exit_gate": [{lines = ["The gate is locked."]}],
+	"general_nothing_happens": [{lines = ["Nothing happens."]}],
 }

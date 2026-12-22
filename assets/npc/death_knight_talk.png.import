@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d180rungqlgvq"
-path="res://.godot/imported/elder_talk_portrait.png-212af93e4ed62237aa78876b5d6e3a24.ctex"
+uid="uid://c4568d184qla4"
+path="res://.godot/imported/death_knight_talk.png-dbfaab2978912b5e376b6dd139ddb5ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/portraits/elder_talk_portrait.png"
-dest_files=["res://.godot/imported/elder_talk_portrait.png-212af93e4ed62237aa78876b5d6e3a24.ctex"]
+source_file="res://assets/npc/death_knight_talk.png"
+dest_files=["res://.godot/imported/death_knight_talk.png-dbfaab2978912b5e376b6dd139ddb5ac.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

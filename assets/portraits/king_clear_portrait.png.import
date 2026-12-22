@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1cuvloablavk"
-path="res://.godot/imported/skrit_talk_portrait.png-bcbd50d749af04efa2c3d860c9d3194b.ctex"
+uid="uid://c6nfnua2jtwy"
+path="res://.godot/imported/king_clear_portrait.png-40ce7aee8ab6d182ef6d0ee404671002.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/portraits/skrit_talk_portrait.png"
-dest_files=["res://.godot/imported/skrit_talk_portrait.png-bcbd50d749af04efa2c3d860c9d3194b.ctex"]
+source_file="res://assets/portraits/king_clear_portrait.png"
+dest_files=["res://.godot/imported/king_clear_portrait.png-40ce7aee8ab6d182ef6d0ee404671002.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
