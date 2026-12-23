@@ -16,6 +16,7 @@ func _ready() -> void:
 	health_bar.max_value = player.max_hp
 	health_bar.value = player.hp
 	player.hp_changed.connect(_handle_healthbar_update)
+	_handle_healthbar_update(player.hp)
 	
 	grip_cooldown.max_value = player.grip_cooldown
 	grip_cooldown.value = player.grip_cooldown_left
