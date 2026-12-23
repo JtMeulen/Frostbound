@@ -5,6 +5,12 @@ extends CanvasLayer
 @onready var objective_text: Label = $ObjectiveContainer/Text
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 
+const CRIT_RATIO := 0.25
+const CRIT_TINT := Color(1.0, 0.35, 0.35)
+
+var _hp_tween: Tween
+var _pulse_tween: Tween
+
 func _ready() -> void:
 	if not player.is_node_ready(): await player.ready
 	health_bar.max_value = player.max_hp
@@ -16,12 +22,23 @@ func _ready() -> void:
 	player.grip_cooldown_changed.connect(func(): grip_cooldown.value = player.grip_cooldown_left)
 
 	Story.objective_update.connect(_update_objective_text)
-	
-func _handle_healthbar_update(new_value):
-	var tw := create_tween()
-	tw.tween_property(health_bar, "value", new_value, 0.2)
-	
-	# TODO: Add some effects when in critical range
-	
+
+func _handle_healthbar_update(new_value) -> void:
+	if _hp_tween: _hp_tween.kill()
+	_hp_tween = create_tween()
+	_hp_tween.tween_property(health_bar, "value", new_value, 0.2)
+
+	var critical: bool = new_value <= health_bar.max_value * CRIT_RATIO
+	_set_critical(critical)
+
+func _set_critical(is_critical: bool) -> void:
+	if _pulse_tween: _pulse_tween.kill()
+	if is_critical:
+		_pulse_tween = create_tween().set_loops()
+		_pulse_tween.tween_property(health_bar, "tint_progress", CRIT_TINT, 0.4)
+		_pulse_tween.tween_property(health_bar, "tint_progress", Color.WHITE, 0.4)
+	else:
+		health_bar.tint_progress = Color.WHITE
+
 func _update_objective_text(text: String) -> void:
 	objective_text.text = text
