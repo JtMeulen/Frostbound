@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqj8o5play4ur"]
 
 [node name="Dialog" type="CanvasLayer" unique_id=1731254985]
+layer = 2
 
 [node name="DialogBox" type="PanelContainer" parent="." unique_id=1027191965]
 propagate_maximum_size = false

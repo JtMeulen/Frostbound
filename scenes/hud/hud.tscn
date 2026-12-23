@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cd8jy5yrahf3n" path="res://assets/ui/health_frame.png" id="2_gdt2y"]
 [ext_resource type="Texture2D" uid="uid://dietmqosobs7m" path="res://assets/ui/health_fill.png" id="3_wm3ai"]
 [ext_resource type="Texture2D" uid="uid://bv4p2b03le0bx" path="res://assets/ui/grip_icon.png" id="5_mgtrf"]
+[ext_resource type="Texture2D" uid="uid://jescai2ep20a" path="res://assets/ui/menu_emblem.png" id="6_v7mo4"]
+[ext_resource type="Texture2D" uid="uid://bspl38i7tenv4" path="res://assets/map_props/weapon_rack.png" id="7_mq0y1"]
+[ext_resource type="Texture2D" uid="uid://c4b8irh30d2jr" path="res://assets/player/head.png" id="8_go0ap"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1731254985]
 script = ExtResource("1_gdt2y")
@@ -76,3 +79,35 @@ action_left = &"left"
 action_right = &"right"
 action_up = &"up"
 action_down = &"down"
+
+[node name="AttackButton" type="TouchScreenButton" parent="." unique_id=1160592511]
+visible = false
+position = Vector2(1081, 459.00006)
+scale = Vector2(0.613281, 0.613281)
+texture_normal = ExtResource("6_v7mo4")
+texture_pressed = ExtResource("6_v7mo4")
+action = "attack"
+
+[node name="GripButton" type="TouchScreenButton" parent="." unique_id=1819942882]
+visible = false
+position = Vector2(955, 550.00006)
+scale = Vector2(0.726563, 0.726563)
+texture_normal = ExtResource("5_mgtrf")
+texture_pressed = ExtResource("5_mgtrf")
+action = "grip"
+
+[node name="PauseButton" type="TouchScreenButton" parent="." unique_id=814938079]
+visible = false
+position = Vector2(468.99994, 20)
+scale = Vector2(0.5291952, 0.5291952)
+texture_normal = ExtResource("7_mq0y1")
+texture_pressed = ExtResource("7_mq0y1")
+action = "pause"
+
+[node name="InteractButton" type="TouchScreenButton" parent="." unique_id=1104761775]
+visible = false
+position = Vector2(1141, 349)
+scale = Vector2(0.5291952, 0.5291952)
+texture_normal = ExtResource("8_go0ap")
+texture_pressed = ExtResource("8_go0ap")
+action = "interact"

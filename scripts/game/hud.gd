@@ -5,6 +5,10 @@ extends CanvasLayer
 @onready var objective_text: Label = $ObjectiveContainer/Text
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var joystick: VirtualJoystick = $VirtualJoystick
+@onready var attack_button: TouchScreenButton = $AttackButton
+@onready var grip_button: TouchScreenButton = $GripButton
+@onready var pause_button: TouchScreenButton = $PauseButton
+@onready var interact_button: TouchScreenButton = $InteractButton
 
 const CRIT_RATIO := 0.25
 const CRIT_TINT := Color(1.0, 0.35, 0.35)
@@ -25,7 +29,11 @@ func _ready() -> void:
 	
 	if DisplayServer.is_touchscreen_available():
 		joystick.visible = true
-
+		attack_button.visible = true
+		grip_button.visible = true
+		pause_button.visible = true
+		interact_button.visible = true
+	
 	Story.objective_update.connect(_update_objective_text)
 
 func _handle_healthbar_update(new_value) -> void:
