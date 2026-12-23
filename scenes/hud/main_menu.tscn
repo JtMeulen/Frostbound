@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://krk3po7eekpn" path="res://assets/ui/logo_frostbound.png" id="3_840rd"]
 [ext_resource type="Texture2D" uid="uid://ciltjeaaei8la" path="res://assets/ui/menu_divider.png" id="5_mr57l"]
 
-[node name="Pause" type="CanvasLayer" unique_id=1917840575]
+[node name="MainMenu" type="CanvasLayer" unique_id=1917840575]
 script = ExtResource("1_61qlu")
 start_game_level = ExtResource("2_840rd")
 
