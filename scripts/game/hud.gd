@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var grip_cooldown: TextureProgressBar = $GripCooldown
 @onready var objective_text: Label = $ObjectiveContainer/Text
 @onready var player: Player = get_tree().get_first_node_in_group("player")
+@onready var joystick: VirtualJoystick = $VirtualJoystick
 
 const CRIT_RATIO := 0.25
 const CRIT_TINT := Color(1.0, 0.35, 0.35)
@@ -21,6 +22,9 @@ func _ready() -> void:
 	grip_cooldown.max_value = player.grip_cooldown
 	grip_cooldown.value = player.grip_cooldown_left
 	player.grip_cooldown_changed.connect(func(): grip_cooldown.value = player.grip_cooldown_left)
+	
+	if DisplayServer.is_touchscreen_available():
+		joystick.visible = true
 
 	Story.objective_update.connect(_update_objective_text)
 

@@ -341,7 +341,7 @@ hit_point_marker = ExtResource("4_fulsm")
 swords = Array[ExtResource("3_a8ls1")]([ExtResource("4_qfm1y"), ExtResource("5_fulsm"), ExtResource("6_4r5pv"), ExtResource("7_60mlk")])
 
 [node name="Camera" type="Camera2D" parent="." unique_id=215010835]
-zoom = Vector2(0.8, 0.8)
+zoom = Vector2(0.7, 0.7)
 position_smoothing_enabled = true
 
 [node name="Visual" type="Node2D" parent="." unique_id=2004633855]
