@@ -39,3 +39,6 @@ func restart() -> void:
 	
 func quit_game() -> void:
 	get_tree().quit()
+
+func load_level(level: PackedScene) -> void:
+	get_tree().change_scene_to_packed(level)
