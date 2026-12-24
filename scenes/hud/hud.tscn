@@ -71,6 +71,7 @@ text = "Light the Rune Forge"
 horizontal_alignment = 2
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1219654549]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -87,6 +88,7 @@ action_up = &"up"
 action_down = &"down"
 
 [node name="AttackButton" type="TouchScreenButton" parent="." unique_id=1160592511]
+visible = false
 position = Vector2(1013.99994, 392.00003)
 scale = Vector2(1.6015629, 1.6015629)
 texture_normal = ExtResource("6_8nkf1")
@@ -94,6 +96,7 @@ texture_pressed = ExtResource("7_558d4")
 action = "attack"
 
 [node name="GripButton" type="TouchScreenButton" parent="." unique_id=1819942882]
+visible = false
 position = Vector2(871.99994, 522)
 scale = Vector2(1.1796877, 1.1796877)
 texture_normal = ExtResource("8_4m1a1")
@@ -101,6 +104,7 @@ texture_pressed = ExtResource("9_iioc1")
 action = "grip"
 
 [node name="PauseButton" type="TouchScreenButton" parent="." unique_id=814938079]
+visible = false
 position = Vector2(1183, 624)
 scale = Vector2(0.5291952, 0.5291952)
 texture_normal = ExtResource("10_558d4")
@@ -108,6 +112,7 @@ texture_pressed = ExtResource("11_4m1a1")
 action = "pause"
 
 [node name="InteractButton" type="TouchScreenButton" parent="." unique_id=1104761775]
+visible = false
 position = Vector2(1144.0001, 263)
 scale = Vector2(0.9765617, 0.9765617)
 texture_normal = ExtResource("11_567j1")
