@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dhoay1r5ua6oo"]
+
+[ext_resource type="Texture2D" uid="uid://tikpcdn7v1kb" path="res://assets/map_props/house_inn.png" id="1_rpltp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqueh"]
+size = Vector2(385, 137.55203)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
+size = Vector2(51.16275, 19.87959)
+
+[node name="HouseInn" type="StaticBody2D" unique_id=1896377077]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1801474408]
+position = Vector2(-20.99945, -373.39966)
+scale = Vector2(1.7200012, 1.7200012)
+texture = ExtResource("1_rpltp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=971684501]
+position = Vector2(2, -76.999985)
+scale = Vector2(1.7200012, 1.1569657)
+shape = SubResource("RectangleShape2D_rqueh")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1941447225]
+position = Vector2(-356, -25)
+scale = Vector2(1.7200012, 1.1569657)
+shape = SubResource("RectangleShape2D_s6ry7")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=2021478807]
+position = Vector2(418.00003, -24)
+scale = Vector2(1.7200012, 1.1569657)
+shape = SubResource("RectangleShape2D_s6ry7")
