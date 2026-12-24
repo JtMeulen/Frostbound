@@ -26,15 +26,31 @@ hurt_tex = ExtResource("3_vlvv2")
 attack_tex = ExtResource("4_d71b8")
 windup_tex = ExtResource("5_mak8i")
 
-[node name="Sprite" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="0" unique_id=1820700125]
+[node name="CollisionShape2D" parent="." index="0" unique_id=1962016400]
+position = Vector2(-0.5833334, -7.416649)
+metadata/_edit_group_ = true
+
+[node name="HurtBox" parent="." index="1" unique_id=770384859]
+position = Vector2(-1.3333334, -84.66665)
+metadata/_edit_group_ = true
+
+[node name="Visual" parent="." index="2" unique_id=699714532]
+position = Vector2(-1.3333334, -84.66665)
+metadata/_edit_group_ = true
+
+[node name="Sprite" parent="Visual" index="0" unique_id=1820700125]
 texture = ExtResource("2_c85qa")
 
-[node name="ArrowSpawnPoint" type="Marker2D" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="3" unique_id=1476038204]
+[node name="ArrowSpawnPoint" type="Marker2D" parent="Visual" index="3" unique_id=1476038204]
 position = Vector2(78.666664, 22.666668)
 
 [node name="HitPointMarker_Aim" parent="." index="3" unique_id=452609309]
-position = Vector2(0, -130.66669)
+position = Vector2(-1.3333334, -215.33334)
+metadata/_edit_group_ = true
 
 [node name="HealthBar" parent="." index="4" unique_id=1810519797]
-offset_top = -133.33339
-offset_bottom = -117.33339
+offset_left = -42.666664
+offset_top = -218.00003
+offset_right = 38.66667
+offset_bottom = -202.00003
+metadata/_edit_group_ = true

@@ -99,24 +99,15 @@ y_sort_enabled = true
 
 [node name="Ghoul3" parent="Enemies" unique_id=1041922160 instance=ExtResource("6_41bnu")]
 position = Vector2(2083, 298)
-speed = 130.0
-chase_range = 600.0
-attack_range = 90.0
 
 [node name="Archer" parent="Enemies" unique_id=1013600755 instance=ExtResource("5_q0ote")]
-position = Vector2(1083, 1558)
+position = Vector2(1079, 1613)
 
 [node name="Ghoul" parent="Enemies" unique_id=1592554846 instance=ExtResource("6_41bnu")]
 position = Vector2(1640, 433)
-speed = 130.0
-chase_range = 600.0
-attack_range = 90.0
 
 [node name="Ghoul2" parent="Enemies" unique_id=1516131827 instance=ExtResource("6_41bnu")]
 position = Vector2(2003, 490)
-speed = 130.0
-chase_range = 600.0
-attack_range = 90.0
 
 [node name="Bat" parent="Enemies" unique_id=1625306721 instance=ExtResource("14_wfap3")]
 position = Vector2(2001, 1264)

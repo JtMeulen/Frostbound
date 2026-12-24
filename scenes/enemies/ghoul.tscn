@@ -7,10 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bdnife6w1001b" path="res://assets/enemies/ghoul_windup.png" id="5_bwnnb"]
 
 [node name="Ghoul" unique_id=1592554846 instance=ExtResource("1_jdvld")]
-speed = null
 max_hp = 25
-chase_range = null
-attack_range = null
 windup_time = 0.8
 attack_cooldown = 1.0
 min_damage = 10
@@ -20,12 +17,26 @@ hurt_tex = ExtResource("3_fxkcu")
 attack_tex = ExtResource("4_0rs5k")
 windup_tex = ExtResource("5_bwnnb")
 
-[node name="Sprite" parent="Visual" parent_id_path=PackedInt32Array(699714532) index="0" unique_id=1820700125]
+[node name="CollisionShape2D" parent="." index="0" unique_id=1962016400]
+position = Vector2(0.75, -15.416649)
+metadata/_edit_group_ = true
+
+[node name="HurtBox" parent="." index="1" unique_id=770384859]
+position = Vector2(0, -92.66665)
+metadata/_edit_group_ = true
+
+[node name="Visual" parent="." index="2" unique_id=699714532]
+position = Vector2(0, -92.66665)
+metadata/_edit_group_ = true
+
+[node name="Sprite" parent="Visual" index="0" unique_id=1820700125]
 texture = ExtResource("2_v81jn")
 
 [node name="HitPointMarker_Aim" parent="." index="3" unique_id=452609309]
-position = Vector2(0, -130.66669)
+position = Vector2(0, -223.33334)
+metadata/_edit_group_ = true
 
 [node name="HealthBar" parent="." index="4" unique_id=1810519797]
-offset_top = -133.3334
-offset_bottom = -117.333405
+offset_top = -226.00006
+offset_bottom = -210.00006
+metadata/_edit_group_ = true

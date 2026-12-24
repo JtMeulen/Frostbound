@@ -23,7 +23,8 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD }
 @onready var hitpoint_marker_aim: Marker2D = $HitPointMarker_Aim
 @onready var health_bar: TextureProgressBar = $HealthBar
 
-@onready var base_scale := absf(visual.scale.x)
+@onready var base_scale_x := absf(visual.scale.x)
+@onready var sprite_scale := sprite.scale
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 
 var hp: int
@@ -38,6 +39,7 @@ func _ready() -> void:
 	attack_hitbox_shape.disabled = true
 	attack_hitbox.area_entered.connect(_on_attack_hit)
 	add_to_group("enemy")
+	_start_breathing() 
 
 func _physics_process(delta: float) -> void:
 	if player == null: return
@@ -62,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		
 func _face_player(to_player: Vector2) -> void:
 	if absf(to_player.x) > 1.0:
-		visual.scale.x = base_scale * signf(to_player.x)
+		visual.scale.x = base_scale_x * signf(to_player.x)
 
 func _attack(to_player: Vector2) -> void:
 	if cooldown_left > 0.0: return
@@ -138,3 +140,21 @@ func grip_to_player(destination: Vector2) -> void:
 	await get_tree().create_timer(1).timeout # TODO: this is the stun time, make export
 	if state != State.DEAD:
 		state = State.IDLE
+
+func _start_breathing() -> void:
+	var speed := randf_range(0.85, 1.15)
+	var inhale := 1.5 * speed
+	var exhale := 1.1 * speed
+	var pause := randf_range(0.25, 0.6)
+
+	var t := create_tween().set_loops()
+	# random start so a group doesn't breathe in sync
+	t.tween_interval(randf_range(0.0, 1.5))
+	# inhale: slow, chest up, body very slightly narrower
+	t.tween_property(sprite, "scale", Vector2(sprite_scale.x * 0.98, sprite_scale.y * 1.04), inhale) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# exhale: a bit faster, settles back
+	t.tween_property(sprite, "scale", sprite_scale, exhale) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# rest between breaths
+	t.tween_interval(pause)
