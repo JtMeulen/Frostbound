@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://br3iv281rkidy" path="res://assets/enemies/ghoul_hurt.png" id="3_fxkcu"]
 [ext_resource type="Texture2D" uid="uid://crl252vmdosyw" path="res://assets/enemies/ghoul_attack.png" id="4_0rs5k"]
 [ext_resource type="Texture2D" uid="uid://bdnife6w1001b" path="res://assets/enemies/ghoul_windup.png" id="5_bwnnb"]
+[ext_resource type="AudioStream" uid="uid://chsm6kpw0mf60" path="res://assets/audio/sfx/ghoul_growl.wav" id="6_gxrs0"]
+[ext_resource type="AudioStream" uid="uid://dswh1sm0ohv55" path="res://assets/audio/sfx/enemy_death.wav" id="7_rhry4"]
 
 [node name="Ghoul" unique_id=1592554846 instance=ExtResource("1_jdvld")]
 max_hp = 25
@@ -16,6 +18,8 @@ idle_tex = ExtResource("2_v81jn")
 hurt_tex = ExtResource("3_fxkcu")
 attack_tex = ExtResource("4_0rs5k")
 windup_tex = ExtResource("5_bwnnb")
+attack_sfx = ExtResource("6_gxrs0")
+death_sfx = ExtResource("7_rhry4")
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1962016400]
 position = Vector2(0.75, -15.416649)

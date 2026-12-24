@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cdlnm5t45ml0q" path="res://assets/enemies/plague_bat_hurt.png" id="3_ss5yy"]
 [ext_resource type="Texture2D" uid="uid://drtldivhoh46b" path="res://assets/enemies/plague_bat_attack.png" id="4_f0cyw"]
 [ext_resource type="Texture2D" uid="uid://dbk47avb3w046" path="res://assets/enemies/plague_bat_windup.png" id="5_m0x8h"]
+[ext_resource type="AudioStream" uid="uid://dltvsgu52f0ms" path="res://assets/audio/sfx/bat_screech.wav" id="6_ss5yy"]
+[ext_resource type="AudioStream" uid="uid://dswh1sm0ohv55" path="res://assets/audio/sfx/enemy_death.wav" id="7_f0cyw"]
 
 [node name="Bat" unique_id=1592554846 instance=ExtResource("1_18mee")]
 speed = 500.0
@@ -16,6 +18,8 @@ idle_tex = ExtResource("2_jofwc")
 hurt_tex = ExtResource("3_ss5yy")
 attack_tex = ExtResource("4_f0cyw")
 windup_tex = ExtResource("5_m0x8h")
+attack_sfx = ExtResource("6_ss5yy")
+death_sfx = ExtResource("7_f0cyw")
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1962016400]
 position = Vector2(0.7499962, 49.916664)

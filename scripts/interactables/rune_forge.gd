@@ -1,5 +1,6 @@
 extends Interactable
 
+@export var lit_sfx: AudioStream
 var _brazier_1_lit := false
 var _brazier_2_lit := false
 var _is_forge_lit := false
@@ -35,3 +36,4 @@ func _handle_story_update() -> void:
 
 func _light_forge() -> void:
 	light_point.enabled = true
+	Audio.play_sfx(lit_sfx)

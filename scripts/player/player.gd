@@ -10,6 +10,9 @@ class_name Player extends CharacterBody2D
 @export var heal_burst: PackedScene
 @export var hit_point_marker: PackedScene
 @export var swords: Array[SwordData]
+@export var sword_swing_sfx: AudioStream
+@export var sword_hit_sfx: AudioStream
+@export var hurt_sfx: AudioStream
 
 @onready var visual: Node2D = $Visual
 @onready var base_scale := absf(visual.scale.x)
@@ -66,6 +69,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack") && !isAttacking:
 		isAttacking = true
 		anim.play("attack")
+		# TODO, maybe delay it a bit for the windup
+		Audio.play_sfx(sword_swing_sfx)
 		await anim.animation_finished
 		isAttacking = false
 
@@ -82,6 +87,7 @@ func _on_sword_hit(area: Area2D):
 	var damage := randi_range(min_damage, max_damage)
 	var is_crit := randf() * 100 < crit_chance
 	var parent := area.get_parent()
+	Audio.play_sfx(sword_hit_sfx)
 	if parent.has_method("take_damage"):
 		parent.take_damage(damage * 2 if is_crit else damage, is_crit)
 
@@ -175,6 +181,7 @@ func _has_line_of_sight(enemy: Node2D) -> bool:
 func take_damage(amount: int) -> void:
 	if isInvulnerable: return
 
+	Audio.play_sfx(hurt_sfx)
 	var hpm := hit_point_marker.instantiate()
 	hpm.position = hitpoint_marker_aim.global_position
 	hpm.set_amount(amount, false)

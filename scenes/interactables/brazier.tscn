@@ -4,12 +4,14 @@
 [ext_resource type="Script" uid="uid://ddwgmg7gwgekk" path="res://scripts/interactables/brazier.gd" id="2_0elxp"]
 [ext_resource type="Texture2D" uid="uid://b651huvx4k1kw" path="res://assets/map_props/brazier.png" id="2_utr4x"]
 [ext_resource type="Texture2D" uid="uid://ba1myvgafrver" path="res://assets/map_props/brazier_unlit.png" id="3_utr4x"]
+[ext_resource type="AudioStream" uid="uid://cfs6xd048wtn7" path="res://assets/audio/sfx/brazier_ignite.wav" id="4_cg1jp"]
 [ext_resource type="PackedScene" uid="uid://b7qbupw1oi5ej" path="res://scenes/effects/flame.tscn" id="5_a4vb6"]
 
 [node name="Brazier" unique_id=1172081672 instance=ExtResource("1_i7svf")]
 script = ExtResource("2_0elxp")
 story_flag = 1
 brazier_lit_tex = ExtResource("2_utr4x")
+ignite_sfx = ExtResource("4_cg1jp")
 
 [node name="Sprite2D" parent="." index="0" unique_id=241926552]
 position = Vector2(1, -106)

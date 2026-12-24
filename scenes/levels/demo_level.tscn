@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://da5cofj023lyq" path="res://scripts/game/level.gd" id="1_18ckx"]
 [ext_resource type="PackedScene" uid="uid://dt6eqhrvslatn" path="res://scenes/hud/hud.tscn" id="1_jr7pl"]
 [ext_resource type="Texture2D" uid="uid://bqnv6v2fpp350" path="res://assets/maps/castle_map.png" id="2_18ckx"]
+[ext_resource type="AudioStream" uid="uid://ddjc0pyoisafi" path="res://assets/audio/music_ebon_forge_ambient.ogg" id="3_0mc3p"]
 [ext_resource type="PackedScene" uid="uid://ddhuivtydj1px" path="res://scenes/environment/pillar.tscn" id="3_28ae7"]
 [ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="4_4g07q"]
 [ext_resource type="PackedScene" uid="uid://bpdcirpe0srko" path="res://scenes/environment/pillar_broken.tscn" id="4_28ae7"]
@@ -25,6 +26,11 @@ y_sort_enabled = true
 script = ExtResource("1_18ckx")
 
 [node name="HUD" parent="." unique_id=1731254985 instance=ExtResource("1_jr7pl")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1265776471]
+stream = ExtResource("3_0mc3p")
+autoplay = true
+bus = &"Music"
 
 [node name="MoodLight" type="CanvasModulate" parent="." unique_id=51613051]
 color = Color(0.8303559, 0.8994182, 0.9999996, 1)

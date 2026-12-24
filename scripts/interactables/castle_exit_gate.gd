@@ -1,5 +1,7 @@
 extends Interactable
 
+@export var open_sfx: AudioStream
+
 func _ready() -> void:
 	super()
 	
@@ -15,6 +17,7 @@ func handle_interaction() -> void:
 	
 	disable_interaction()
 
+	Audio.play_sfx(open_sfx)
 	var tw := create_tween()
 	tw.tween_property(
 		sprite, 

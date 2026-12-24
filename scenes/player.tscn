@@ -17,7 +17,10 @@
 [ext_resource type="Resource" uid="uid://c3eo7p3wydwo5" path="res://scripts/recourses/sword_4.tres" id="7_60mlk"]
 [ext_resource type="Texture2D" uid="uid://c1pmpt1tjxlhu" path="res://assets/player/sword_1.png" id="9_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://b461mc166mo63" path="res://assets/projectiles/grip_chain.png" id="9_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://c3yvyd7hw44ks" path="res://assets/audio/sfx/sword_swing.wav" id="10_60mlk"]
 [ext_resource type="Texture2D" uid="uid://crudogm7pgv0f" path="res://assets/projectiles/grip_hand.png" id="10_y4r1p"]
+[ext_resource type="AudioStream" uid="uid://pj82b0xrf727" path="res://assets/audio/sfx/sword_hit.wav" id="11_i4ail"]
+[ext_resource type="AudioStream" uid="uid://bpqgu3fmerytp" path="res://assets/audio/sfx/player_hurt.wav" id="12_i4ail"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
 size = Vector2(133.33334, 232)
@@ -339,6 +342,9 @@ grip_rune = ExtResource("2_d2wvv")
 heal_burst = ExtResource("3_qfm1y")
 hit_point_marker = ExtResource("4_fulsm")
 swords = Array[ExtResource("3_a8ls1")]([ExtResource("4_qfm1y"), ExtResource("5_fulsm"), ExtResource("6_4r5pv"), ExtResource("7_60mlk")])
+sword_swing_sfx = ExtResource("10_60mlk")
+sword_hit_sfx = ExtResource("11_i4ail")
+hurt_sfx = ExtResource("12_i4ail")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=215010835]
 zoom = Vector2(0.7, 0.7)

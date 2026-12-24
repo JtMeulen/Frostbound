@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da5cofj023lyq" path="res://scripts/game/level.gd" id="1_yljcf"]
 [ext_resource type="PackedScene" uid="uid://dt6eqhrvslatn" path="res://scenes/hud/hud.tscn" id="2_af8y5"]
+[ext_resource type="AudioStream" uid="uid://cvbroteme0y2i" path="res://assets/audio/music_emberfold_village.ogg" id="3_af8y5"]
 [ext_resource type="Texture2D" uid="uid://cmw2qce84bs2" path="res://assets/maps/village_map.png" id="3_k61rb"]
 [ext_resource type="PackedScene" uid="uid://drv0hqw352gcy" path="res://scenes/environment/pine_a.tscn" id="4_80n0x"]
 [ext_resource type="PackedScene" uid="uid://b0w6m1axsc2ov" path="res://scenes/environment/pine_b.tscn" id="5_l4x3p"]
@@ -13,6 +14,11 @@ y_sort_enabled = true
 script = ExtResource("1_yljcf")
 
 [node name="HUD" parent="." unique_id=1731254985 instance=ExtResource("2_af8y5")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=484588663]
+stream = ExtResource("3_af8y5")
+autoplay = true
+bus = &"Music"
 
 [node name="MoodLight" type="CanvasModulate" parent="." unique_id=51613051]
 color = Color(0.93600124, 0.6779284, 0.6473183, 1)

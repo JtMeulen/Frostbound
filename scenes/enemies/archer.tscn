@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c86mitjrw7l62" path="res://assets/projectiles/arrow.png" id="4_6wka2"]
 [ext_resource type="Texture2D" uid="uid://bah56l7xgero7" path="res://assets/enemies/zealot_archer_attack.png" id="4_d71b8"]
 [ext_resource type="Texture2D" uid="uid://cb2auhb5vq4x" path="res://assets/enemies/zealot_archer_windup.png" id="5_mak8i"]
+[ext_resource type="AudioStream" uid="uid://dswh1sm0ohv55" path="res://assets/audio/sfx/enemy_death.wav" id="9_8iu36"]
 
 [node name="Archer" unique_id=1592554846 instance=ExtResource("1_ejvcm")]
 script = ExtResource("2_10vut")
@@ -25,6 +26,7 @@ idle_tex = ExtResource("2_c85qa")
 hurt_tex = ExtResource("3_vlvv2")
 attack_tex = ExtResource("4_d71b8")
 windup_tex = ExtResource("5_mak8i")
+death_sfx = ExtResource("9_8iu36")
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1962016400]
 position = Vector2(-0.5833334, -7.416649)

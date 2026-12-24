@@ -15,6 +15,8 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, PULLED, HURT, DEAD }
 @export var attack_tex: Texture2D
 @export var windup_tex: Texture2D
 @export var hit_point_marker: PackedScene
+@export var attack_sfx: AudioStream
+@export var death_sfx: AudioStream
 
 @onready var sprite: Sprite2D = $Visual/Sprite
 @onready var visual: Node2D = $Visual
@@ -74,7 +76,8 @@ func _attack(to_player: Vector2) -> void:
 	sprite.texture = windup_tex
 	await get_tree().create_timer(windup_time).timeout
 	if state != State.WINDUP: return
-
+	
+	Audio.play_sfx(attack_sfx)
 	state = State.ATTACK
 	_perform_attack()
 	sprite.texture = attack_tex
@@ -112,7 +115,10 @@ func take_damage(amount: int, is_crit := false) -> void:
 	health_bar.value = hp #TODO maybe tween this value
 	
 	if hp <= 0:
+		Audio.play_sfx(death_sfx)
 		state = State.DEAD
+		# wait for the sound to finish
+		await get_tree().create_timer(.2).timeout
 		queue_free()
 		return
 
@@ -142,9 +148,9 @@ func grip_to_player(destination: Vector2) -> void:
 		state = State.IDLE
 
 func _start_breathing() -> void:
-	var speed := randf_range(0.85, 1.15)
-	var inhale := 1.5 * speed
-	var exhale := 1.1 * speed
+	var breathe_speed := randf_range(0.85, 1.15)
+	var inhale := 1.5 * breathe_speed
+	var exhale := 1.1 * breathe_speed
 	var pause := randf_range(0.25, 0.6)
 
 	var t := create_tween().set_loops()
