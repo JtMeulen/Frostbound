@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqu63yrxihol7" path="res://scripts/game/main_menu.gd" id="1_61qlu"]
 [ext_resource type="Texture2D" uid="uid://bxktoec72l4bh" path="res://assets/ui/start_menu_bg.png" id="2_61qlu"]
-[ext_resource type="PackedScene" uid="uid://yk2w8rpu34k" path="res://scenes/levels/demo_level.tscn" id="2_840rd"]
+[ext_resource type="PackedScene" uid="uid://yk2w8rpu34k" path="res://scenes/levels/castle_intro.tscn" id="2_840rd"]
 [ext_resource type="AudioStream" uid="uid://b626joasbw3q8" path="res://assets/audio/music_title_forsaken_halls.ogg" id="3_6cvkc"]
 [ext_resource type="Texture2D" uid="uid://krk3po7eekpn" path="res://assets/ui/logo_frostbound.png" id="3_840rd"]
 [ext_resource type="Texture2D" uid="uid://ciltjeaaei8la" path="res://assets/ui/menu_divider.png" id="5_mr57l"]

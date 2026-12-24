@@ -10,7 +10,8 @@ script = ExtResource("2_l511q")
 open_sfx = ExtResource("3_l511q")
 
 [node name="Sprite2D" parent="." index="0" unique_id=241926552]
-position = Vector2(1, -92)
+position = Vector2(3, -82)
+scale = Vector2(0.83999896, 0.83999896)
 texture = ExtResource("2_ab8ya")
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1277824598]
@@ -21,7 +22,7 @@ position = Vector2(1, 47)
 
 [node name="Label" parent="." index="3" unique_id=2055194277]
 offset_left = -65.0
-offset_top = -219.0
+offset_top = -197.0
 offset_right = 68.0
-offset_bottom = -186.0
+offset_bottom = -164.0
 text = "Open gate"
