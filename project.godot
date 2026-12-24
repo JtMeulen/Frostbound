@@ -114,6 +114,8 @@ pointing/emulate_mouse_from_touch=false
 2d_physics/layer_7="enemy_attack"
 2d_physics/layer_8="player_hurtbox"
 2d_physics/layer_9="enemy_projectile"
+2d_physics/layer_10="npc"
+2d_physics/layer_11="teleporter"
 
 [physics]
 

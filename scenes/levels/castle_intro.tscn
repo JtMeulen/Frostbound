@@ -8,8 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="4_4g07q"]
 [ext_resource type="PackedScene" uid="uid://bpdcirpe0srko" path="res://scenes/environment/pillar_broken.tscn" id="4_28ae7"]
 [ext_resource type="PackedScene" uid="uid://cxk685nvoegaw" path="res://scenes/environment/banner.tscn" id="4_q0ote"]
+[ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="5_3jw2q"]
 [ext_resource type="PackedScene" uid="uid://jmmxwlvbw500" path="res://scenes/environment/bones.tscn" id="5_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="6_41bnu"]
+[ext_resource type="PackedScene" uid="uid://qsxpiiqixr7x" path="res://scenes/levels/emberhold.tscn" id="6_agrwa"]
 [ext_resource type="PackedScene" uid="uid://dv0ibkc410mnw" path="res://scenes/interactables/castle_exit_gate.tscn" id="10_y2i6d"]
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
@@ -49,6 +51,12 @@ metadata/_edit_lock_ = true
 position = Vector2(1348, 218)
 build_mode = 1
 polygon = PackedVector2Array(1557, 1547, 1553, 1059, 1525, 979, 1472, 945, 1287, 944, 1223, 979, 1195, 1032, 1194, 1225, 933, 1225, 932.55365, 845.4575, 909, 761, 837, 722, 527, 723, 530, 447, 828, 445, 896, 417, 932, 350, 932, 72, 902, 0, 827, -38, 494, -33, 499, -76, 495, -118, 457, -145, 408, -146, 365, -107, 362, -33, 39, -35, -29, -14, -65, 43, -67, 331, -45, 406, 18, 444, 334, 453, 333, 725, 25, 727, -40, 757, -67, 824, -66, 1228, -348, 1228, -349, 1013, -380, 939, -440, 903, -1084, 907, -1158, 942, -1193, 1014, -1189, 1617, -1160, 1692, -1103, 1729, -460, 1729, -386, 1700, -346, 1632, -343, 1424, -69, 1429, -68, 1567, -38, 1634, 35, 1666, 805, 1665, 885, 1645, 933, 1586, 933, 1425, 1195, 1425, 1193, 1547, 1229, 1620, 1297, 1648, 1460, 1648, 1522, 1615)
+
+[node name="Teleporters" type="Node" parent="." unique_id=1771339185]
+
+[node name="Teleporter" parent="Teleporters" unique_id=1137011257 instance=ExtResource("5_3jw2q")]
+position = Vector2(2365, 1541)
+scene_to_load = ExtResource("6_agrwa")
 
 [node name="Environment" type="Node2D" parent="." unique_id=783842434]
 y_sort_enabled = true
@@ -94,7 +102,6 @@ position = Vector2(563, 1318)
 
 [node name="CastleExitGate" parent="Interactables" unique_id=301787843 instance=ExtResource("10_y2i6d")]
 position = Vector2(1777, 193)
-open_sfx = null
 
 [node name="HealthPickup" parent="Interactables" unique_id=953464577 instance=ExtResource("14_gymtb")]
 position = Vector2(1420, 279)

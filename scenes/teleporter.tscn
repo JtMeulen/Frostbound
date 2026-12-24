@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cwe2qgf67k2t4"]
+
+[ext_resource type="Script" uid="uid://bjl0eh6dedhtg" path="res://scripts/teleporter.gd" id="1_vurns"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ry7"]
+size = Vector2(131.5, 84)
+
+[node name="Teleporter" type="Area2D" unique_id=1137011257]
+collision_layer = 1024
+collision_mask = 2
+script = ExtResource("1_vurns")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=681722414]
+shape = SubResource("RectangleShape2D_s6ry7")
+debug_color = Color(0.8288933, 0.29925755, 0.65836746, 0.41960785)
