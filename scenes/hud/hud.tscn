@@ -5,9 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://cd8jy5yrahf3n" path="res://assets/ui/health_frame.png" id="2_gdt2y"]
 [ext_resource type="Texture2D" uid="uid://dietmqosobs7m" path="res://assets/ui/health_fill.png" id="3_wm3ai"]
 [ext_resource type="Texture2D" uid="uid://bv4p2b03le0bx" path="res://assets/ui/grip_icon.png" id="5_mgtrf"]
-[ext_resource type="Texture2D" uid="uid://jescai2ep20a" path="res://assets/ui/menu_emblem.png" id="6_v7mo4"]
-[ext_resource type="Texture2D" uid="uid://bspl38i7tenv4" path="res://assets/map_props/weapon_rack.png" id="7_mq0y1"]
-[ext_resource type="Texture2D" uid="uid://c4b8irh30d2jr" path="res://assets/player/head.png" id="8_go0ap"]
+[ext_resource type="Texture2D" uid="uid://dyt0a803ha80w" path="res://assets/ui/touch_attack.png" id="6_8nkf1"]
+[ext_resource type="Texture2D" uid="uid://dnx85npik7aq4" path="res://assets/ui/touch_attack_pressed.png" id="7_558d4"]
+[ext_resource type="Texture2D" uid="uid://dojbqv32p5d78" path="res://assets/ui/touch_grip.png" id="8_4m1a1"]
+[ext_resource type="Texture2D" uid="uid://cfbcwce8tsk1" path="res://assets/ui/touch_grip_pressed.png" id="9_iioc1"]
+[ext_resource type="Texture2D" uid="uid://cyutgs07f312c" path="res://assets/ui/touch_pause.png" id="10_558d4"]
+[ext_resource type="Texture2D" uid="uid://bpmwrvwwewcs2" path="res://assets/ui/touch_pause_pressed.png" id="11_4m1a1"]
+[ext_resource type="Texture2D" uid="uid://dxyyij16ww4io" path="res://assets/ui/touch_interact_hand.png" id="11_567j1"]
+[ext_resource type="Texture2D" uid="uid://bmicq51r1f23u" path="res://assets/ui/touch_interact_hand_pressed.png" id="12_nsgyl"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1731254985]
 script = ExtResource("1_gdt2y")
@@ -66,48 +71,45 @@ text = "Light the Rune Forge"
 horizontal_alignment = 2
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1219654549]
-visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 156.0
-offset_top = -156.0
-offset_right = 196.0
-offset_bottom = -116.0
+offset_left = 77.0
+offset_top = -297.0
+offset_right = 306.0
+offset_bottom = -68.0
 grow_vertical = 0
+joystick_size = 175.0
+tip_size = 119.0
 action_left = &"left"
 action_right = &"right"
 action_up = &"up"
 action_down = &"down"
 
 [node name="AttackButton" type="TouchScreenButton" parent="." unique_id=1160592511]
-visible = false
-position = Vector2(1081, 459.00006)
-scale = Vector2(0.613281, 0.613281)
-texture_normal = ExtResource("6_v7mo4")
-texture_pressed = ExtResource("6_v7mo4")
+position = Vector2(1013.99994, 392.00003)
+scale = Vector2(1.6015629, 1.6015629)
+texture_normal = ExtResource("6_8nkf1")
+texture_pressed = ExtResource("7_558d4")
 action = "attack"
 
 [node name="GripButton" type="TouchScreenButton" parent="." unique_id=1819942882]
-visible = false
-position = Vector2(955, 550.00006)
-scale = Vector2(0.726563, 0.726563)
-texture_normal = ExtResource("5_mgtrf")
-texture_pressed = ExtResource("5_mgtrf")
+position = Vector2(871.99994, 522)
+scale = Vector2(1.1796877, 1.1796877)
+texture_normal = ExtResource("8_4m1a1")
+texture_pressed = ExtResource("9_iioc1")
 action = "grip"
 
 [node name="PauseButton" type="TouchScreenButton" parent="." unique_id=814938079]
-visible = false
-position = Vector2(468.99994, 20)
+position = Vector2(1183, 624)
 scale = Vector2(0.5291952, 0.5291952)
-texture_normal = ExtResource("7_mq0y1")
-texture_pressed = ExtResource("7_mq0y1")
+texture_normal = ExtResource("10_558d4")
+texture_pressed = ExtResource("11_4m1a1")
 action = "pause"
 
 [node name="InteractButton" type="TouchScreenButton" parent="." unique_id=1104761775]
-visible = false
-position = Vector2(1141, 349)
-scale = Vector2(0.5291952, 0.5291952)
-texture_normal = ExtResource("8_go0ap")
-texture_pressed = ExtResource("8_go0ap")
+position = Vector2(1144.0001, 263)
+scale = Vector2(0.9765617, 0.9765617)
+texture_normal = ExtResource("11_567j1")
+texture_pressed = ExtResource("12_nsgyl")
 action = "interact"
