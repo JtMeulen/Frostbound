@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dixkjc5m3e5fd"]
+
+[ext_resource type="PackedScene" uid="uid://bn4bgi84lkr41" path="res://scenes/enemies/enemy.tscn" id="1_18mee"]
+[ext_resource type="Texture2D" uid="uid://duj1fgh7c3m11" path="res://assets/enemies/plague_bat.png" id="2_jofwc"]
+[ext_resource type="Texture2D" uid="uid://cdlnm5t45ml0q" path="res://assets/enemies/plague_bat_hurt.png" id="3_ss5yy"]
+[ext_resource type="Texture2D" uid="uid://drtldivhoh46b" path="res://assets/enemies/plague_bat_attack.png" id="4_f0cyw"]
+[ext_resource type="Texture2D" uid="uid://dbk47avb3w046" path="res://assets/enemies/plague_bat_windup.png" id="5_m0x8h"]
+
+[node name="Bat" unique_id=1592554846 instance=ExtResource("1_18mee")]
+speed = 500.0
+max_hp = 4
+attack_cooldown = 1.0
+min_damage = 2
+max_damage = 5
+idle_tex = ExtResource("2_jofwc")
+hurt_tex = ExtResource("3_ss5yy")
+attack_tex = ExtResource("4_f0cyw")
+windup_tex = ExtResource("5_m0x8h")
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1962016400]
+position = Vector2(0.7499962, 49.916664)
+metadata/_edit_group_ = true
+
+[node name="HurtBox" parent="." index="1" unique_id=770384859]
+position = Vector2(-3.8146973e-06, -27.333344)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=1490689319]
+position = Vector2(1.7763568e-15, -25.333334)
+scale = Vector2(0.81842524, 0.62666667)
+
+[node name="Visual" parent="." index="2" unique_id=699714532]
+position = Vector2(-3.8146973e-06, -27.333344)
+metadata/_edit_group_ = true
+
+[node name="Sprite" parent="Visual" index="0" unique_id=1820700125]
+position = Vector2(0, 84)
+scale = Vector2(0.6510417, 0.6510417)
+texture = ExtResource("2_jofwc")
+offset = Vector2(2.0480096, -155.64801)
+
+[node name="HitPointMarker_Aim" parent="." index="3" unique_id=452609309]
+position = Vector2(-3.8146973e-06, -135.33334)
+metadata/_edit_group_ = true
+
+[node name="HealthBar" parent="." index="4" unique_id=1810519797]
+offset_top = -136.66672
+offset_bottom = -120.66672
+metadata/_edit_group_ = true

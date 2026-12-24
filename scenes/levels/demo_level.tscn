@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
 [ext_resource type="PackedScene" uid="uid://dk503pspi0ej2" path="res://scenes/interactables/health_pickup.tscn" id="14_gymtb"]
+[ext_resource type="PackedScene" uid="uid://dixkjc5m3e5fd" path="res://scenes/enemies/bat.tscn" id="14_wfap3"]
 [ext_resource type="PackedScene" uid="uid://cyxuki86hwatv" path="res://scenes/npcs/skrit.tscn" id="15_opuwy"]
 [ext_resource type="Texture2D" uid="uid://oq4idb6c43t3" path="res://assets/npc/death_knight.png" id="16_fiysb"]
 [ext_resource type="PackedScene" uid="uid://cyrtycwk8y8x" path="res://scenes/npcs/ser_brannoc.tscn" id="16_we7ct"]
@@ -103,7 +104,7 @@ chase_range = 600.0
 attack_range = 90.0
 
 [node name="Archer" parent="Enemies" unique_id=1013600755 instance=ExtResource("5_q0ote")]
-position = Vector2(1112, 1542)
+position = Vector2(1083, 1558)
 
 [node name="Ghoul" parent="Enemies" unique_id=1592554846 instance=ExtResource("6_41bnu")]
 position = Vector2(1640, 433)
@@ -116,6 +117,12 @@ position = Vector2(2003, 490)
 speed = 130.0
 chase_range = 600.0
 attack_range = 90.0
+
+[node name="Bat" parent="Enemies" unique_id=1625306721 instance=ExtResource("14_wfap3")]
+position = Vector2(2001, 1264)
+
+[node name="Bat2" parent="Enemies" unique_id=1642573147 instance=ExtResource("14_wfap3")]
+position = Vector2(1281, 1426)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=961935993]
 y_sort_enabled = true
