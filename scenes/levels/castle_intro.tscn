@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://cyrtycwk8y8x" path="res://scenes/npcs/ser_brannoc.tscn" id="16_we7ct"]
 [ext_resource type="Texture2D" uid="uid://c4568d184qla4" path="res://assets/npc/death_knight_talk.png" id="17_wfap3"]
 
-[node name="castle_intro" type="Node2D" unique_id=1920589346]
+[node name="CastleIntro" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
 script = ExtResource("1_18ckx")
 
@@ -32,7 +32,7 @@ autoplay = true
 bus = &"Music"
 
 [node name="MoodLight" type="CanvasModulate" parent="." unique_id=51613051]
-color = Color(0.8303559, 0.8994182, 0.9999996, 1)
+color = Color(0.67058825, 0.7254902, 0.80784315, 1)
 metadata/_edit_lock_ = true
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1469606249]
@@ -53,12 +53,13 @@ polygon = PackedVector2Array(1557, 1547, 1553, 1059, 1525, 979, 1472, 945, 1287,
 [node name="Teleporters" type="Node" parent="." unique_id=1771339185]
 
 [node name="Teleporter" parent="Teleporters" unique_id=1137011257 instance=ExtResource("5_3jw2q")]
-position = Vector2(2365, 1541)
-scene_to_load = "emberhold"
-spawn_point_name = "entrance"
+position = Vector2(1772.9999, 144)
+scale = Vector2(1.2800097, 1)
+scene_to_load = "castle_trial"
+spawn_point_name = "south"
 
-[node name="exit" type="Marker2D" parent="Teleporters" unique_id=1089370172]
-position = Vector2(1776, 309)
+[node name="north" type="Marker2D" parent="Teleporters" unique_id=1089370172]
+position = Vector2(1776, 224)
 
 [node name="game_start" type="Marker2D" parent="Teleporters" unique_id=1594176582]
 position = Vector2(2706, 1705)

@@ -44,13 +44,13 @@ polygon = PackedVector2Array(1628, 775, 1390, 661, 1522, 159, 1440, 17, 1258, -4
 [node name="Teleporter" parent="Teleporters" unique_id=1137011257 instance=ExtResource("5_k61rb")]
 position = Vector2(75, 1023)
 scale = Vector2(0.9103129, 2.5924504)
-scene_to_load = "castle_intro"
-spawn_point_name = "exit"
+scene_to_load = "pine_road"
+spawn_point_name = "east"
 
-[node name="entrance" type="Marker2D" parent="Teleporters" unique_id=1716222716]
+[node name="west" type="Marker2D" parent="Teleporters" unique_id=1716222716]
 position = Vector2(89, 1039)
 
-[node name="exit" type="Marker2D" parent="Teleporters" unique_id=784504031]
+[node name="east" type="Marker2D" parent="Teleporters" unique_id=784504031]
 position = Vector2(2822, 1102)
 
 [node name="Environment" type="Node2D" parent="." unique_id=783842434]

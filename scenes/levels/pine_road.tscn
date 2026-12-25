@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://j7fi3thququt"]
+
+[ext_resource type="PackedScene" uid="uid://lb4kf5eppf3g" path="res://scenes/levels/template.tscn" id="1_th617"]
+[ext_resource type="Texture2D" uid="uid://buo7fktkcp54l" path="res://assets/maps/pine_road_map.png" id="2_e56c5"]
+[ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="3_c20yf"]
+
+[node name="PineRoad" unique_id=1920589346 instance=ExtResource("1_th617")]
+
+[node name="Map" parent="." index="3" unique_id=1469606249]
+texture = ExtResource("2_e56c5")
+
+[node name="CollisionPolygon2D" parent="Wall Collisions" parent_id_path=PackedInt32Array(1852057523) index="0" unique_id=1897180827]
+polygon = PackedVector2Array(-1334, 1453, -661.90826, 1478.0142, -340, 1311, -81, 1208, 178, 918, 208, 742, 136, 698, 223, 441, 300, 603, 482, 741, 609, 745, 733, 674, 882, 920, 1018, 924, 1204, 1019, 1315, 1075, 1435, 1043, 1722, 1047, 1724, 628, 1528, 534, 1232, 543, 1204, 328, 1118, 176, 927, 56, 467, 22, -83, 60, -278, 227, -433, 336, -608, 485, -1009, 491, -1106, 569, -1102, 764, -1073, 1058, -1088, 1100, -1353, 1058)
+
+[node name="Teleporter" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="0" unique_id=1137011257]
+position = Vector2(90, 1493)
+scale = Vector2(1.2800097, 5)
+scene_to_load = "castle_trial"
+spawn_point_name = "east"
+
+[node name="Teleporter2" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="1" unique_id=1261155545 instance=ExtResource("3_c20yf")]
+position = Vector2(2989, 1070)
+scale = Vector2(1.2800097, 5)
+scene_to_load = "emberhold"
+spawn_point_name = "west"
+
+[node name="east" type="Marker2D" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="2" unique_id=1474192612]
+position = Vector2(2961, 1086)
+
+[node name="west" type="Marker2D" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="3" unique_id=935887357]
+position = Vector2(103, 1545)

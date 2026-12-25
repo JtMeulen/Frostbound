@@ -6,6 +6,8 @@ signal zone_ready
 
 const SCENES := {
 	&"castle_intro": "res://scenes/levels/castle_intro.tscn",
+	&"castle_trial": "res://scenes/levels/castle_trial.tscn",
+	&"pine_road": "res://scenes/levels/pine_road.tscn",
 	&"emberhold": "res://scenes/levels/emberhold.tscn",
 }
 
