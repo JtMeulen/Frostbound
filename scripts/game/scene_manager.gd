@@ -3,6 +3,7 @@ extends Node
 @onready var fade: CanvasLayer = preload("res://scenes/effects/fade.tscn").instantiate()
 
 signal zone_ready
+signal player_changed(player: Player)
 
 const SCENES := {
 	&"castle_intro": "res://scenes/levels/castle_intro.tscn",
@@ -30,6 +31,7 @@ func go_to(scene_id: StringName, spawn: StringName) -> void:
 
 	if player == null:
 		player = PLAYER.instantiate()
+		player_changed.emit(player)
 	elif player.get_parent():
 		player.get_parent().remove_child(player)   # keeps it alive and out of the old scene
 	level.add_child(player)                        # before the level enters the tree

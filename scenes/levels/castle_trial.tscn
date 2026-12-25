@@ -16,10 +16,8 @@ texture = ExtResource("2_y27rg")
 [node name="CollisionPolygon2D" parent="Wall Collisions" parent_id_path=PackedInt32Array(1852057523) index="0" unique_id=1897180827]
 polygon = PackedVector2Array(-851, 1379, -914, 1411, -948, 1499, -948, 1732, -908, 1815, -840, 1849, -849, 1989, -651, 1992, -652, 1836, -66, 1833, 18, 1804, 51, 1732, 52, 1456, 11, 1403, -53, 1373, -349, 1377, -349, 1062, -212, 1011, -75, 908, 31, 756, 62, 642, 1201, 647, 1202, 718, 1239, 770, 1287, 793, 1517, 794, 1581, 755, 1603, 671, 1605, 387, 1555, 319, 1472, 294, 1473, 216, 1332, 216, 1331, 296, 1245, 314, 1205, 384, 1200, 445, 60, 448, 2, 291, -93, 172, -231, 69, -442, 30, -617, 54, -765, 133, -856, 229, -923, 334, -968, 521, -940, 708, -838, 892, -739, 977, -598, 1038, -543, 1062, -547, 1374)
 
-[node name="Teleporter" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="0" unique_id=1137011257]
-position = Vector2(601, 2167)
-scale = Vector2(1.4400097, 1)
-spawn_point_name = "north"
+[node name="debug_player_spawn" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="0" unique_id=1830513306]
+position = Vector2(846, 1806)
 
 [node name="Teleporter2" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="1" unique_id=86075907 instance=ExtResource("3_ij5hw")]
 position = Vector2(2749, 470)
@@ -32,6 +30,11 @@ position = Vector2(598, 2140)
 
 [node name="east" type="Marker2D" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="3" unique_id=21228217]
 position = Vector2(2745, 567)
+
+[node name="Teleporter" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="4" unique_id=1137011257]
+position = Vector2(601, 2167)
+scale = Vector2(1.4400097, 1)
+spawn_point_name = "north"
 
 [node name="Boss" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="0" unique_id=1592554846 instance=ExtResource("4_y27rg")]
 position = Vector2(902, 857)

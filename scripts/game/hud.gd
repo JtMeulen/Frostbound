@@ -3,7 +3,6 @@ extends CanvasLayer
 @onready var health_bar: TextureProgressBar = $HealthBar
 @onready var grip_cooldown: TextureProgressBar = $GripCooldown
 @onready var objective_text: Label = $ObjectiveContainer/Text
-@onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var joystick: VirtualJoystick = $VirtualJoystick
 @onready var attack_button: TouchScreenButton = $AttackButton
 @onready var grip_button: TouchScreenButton = $GripButton
@@ -17,16 +16,10 @@ var _hp_tween: Tween
 var _pulse_tween: Tween
 
 func _ready() -> void:
-	if not player.is_node_ready(): await player.ready
-	health_bar.max_value = player.max_hp
-	health_bar.value = player.hp
-	player.hp_changed.connect(_handle_healthbar_update)
-	_handle_healthbar_update(player.hp)
-	
-	grip_cooldown.max_value = player.grip_cooldown
-	grip_cooldown.value = player.grip_cooldown_left
-	player.grip_cooldown_changed.connect(func(): grip_cooldown.value = player.grip_cooldown_left)
-	
+	SceneManager.player_changed.connect(_bind_player_to_hud)
+	if SceneManager.player:
+		_bind_player_to_hud(SceneManager.player)
+
 	if DisplayServer.is_touchscreen_available():
 		joystick.visible = true
 		attack_button.visible = true
@@ -35,6 +28,17 @@ func _ready() -> void:
 		interact_button.visible = true
 	
 	Story.objective_update.connect(_update_objective_text)
+	
+func _bind_player_to_hud(p: Player) -> void:
+	health_bar.max_value = p.max_hp
+	health_bar.value = p.hp
+	p.hp_changed.connect(_handle_healthbar_update)
+	_handle_healthbar_update(p.hp)
+	
+	grip_cooldown.max_value = p.grip_cooldown
+	grip_cooldown.value = p.grip_cooldown_left
+	p.grip_cooldown_changed.connect(func(): grip_cooldown.value = p.grip_cooldown_left)
+
 
 func _handle_healthbar_update(new_value) -> void:
 	if _hp_tween: _hp_tween.kill()

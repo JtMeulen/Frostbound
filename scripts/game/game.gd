@@ -30,13 +30,13 @@ func resume() -> void:
 func game_over() -> void:
 	await get_tree().create_timer(.8).timeout
 	game_over_screen.visible = true
-	SceneManger.player = null
+	SceneManager.player = null
 	get_tree().paused = true
 
 func restart() -> void:
 	get_tree().paused = false
 	game_over_screen.visible = false
-	SceneManger.go_to("castle_intro", "game_start")
+	SceneManager.go_to("castle_intro", "game_start")
 	
 func quit_game() -> void:
 	get_tree().quit()

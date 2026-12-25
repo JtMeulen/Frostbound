@@ -42,6 +42,9 @@ polygon = PackedVector2Array(1628, 775, 1390, 661, 1522, 159, 1440, 17, 1258, -4
 
 [node name="Teleporters" type="Node" parent="." unique_id=493414453]
 
+[node name="debug_player_spawn" type="Marker2D" parent="Teleporters" unique_id=119511415]
+position = Vector2(1366, 1093)
+
 [node name="Teleporter" parent="Teleporters" unique_id=1137011257 instance=ExtResource("5_k61rb")]
 position = Vector2(75, 1023)
 scale = Vector2(0.9103129, 2.5924504)

@@ -9,4 +9,4 @@ func _ready() -> void:
 func _teleport_player(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
-	SceneManger.go_to(scene_to_load, spawn_point_name)
+	SceneManager.go_to(scene_to_load, spawn_point_name)
