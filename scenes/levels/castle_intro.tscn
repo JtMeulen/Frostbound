@@ -5,13 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://bqnv6v2fpp350" path="res://assets/maps/castle_map.png" id="2_18ckx"]
 [ext_resource type="AudioStream" uid="uid://ddjc0pyoisafi" path="res://assets/audio/music_ebon_forge_ambient.ogg" id="3_0mc3p"]
 [ext_resource type="PackedScene" uid="uid://ddhuivtydj1px" path="res://scenes/environment/pillar.tscn" id="3_28ae7"]
-[ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="4_4g07q"]
 [ext_resource type="PackedScene" uid="uid://bpdcirpe0srko" path="res://scenes/environment/pillar_broken.tscn" id="4_28ae7"]
 [ext_resource type="PackedScene" uid="uid://cxk685nvoegaw" path="res://scenes/environment/banner.tscn" id="4_q0ote"]
 [ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="5_3jw2q"]
 [ext_resource type="PackedScene" uid="uid://jmmxwlvbw500" path="res://scenes/environment/bones.tscn" id="5_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="6_41bnu"]
-[ext_resource type="PackedScene" uid="uid://qsxpiiqixr7x" path="res://scenes/levels/emberhold.tscn" id="6_agrwa"]
 [ext_resource type="PackedScene" uid="uid://dv0ibkc410mnw" path="res://scenes/interactables/castle_exit_gate.tscn" id="10_y2i6d"]
 [ext_resource type="PackedScene" uid="uid://nfa3dbb7a2o8" path="res://scenes/interactables/rune_forge.tscn" id="11_41bnu"]
 [ext_resource type="PackedScene" uid="uid://cau52q8ukirbg" path="res://scenes/interactables/brazier.tscn" id="12_3teai"]
@@ -56,7 +54,14 @@ polygon = PackedVector2Array(1557, 1547, 1553, 1059, 1525, 979, 1472, 945, 1287,
 
 [node name="Teleporter" parent="Teleporters" unique_id=1137011257 instance=ExtResource("5_3jw2q")]
 position = Vector2(2365, 1541)
-scene_to_load = ExtResource("6_agrwa")
+scene_to_load = "emberhold"
+spawn_point_name = "entrance"
+
+[node name="exit" type="Marker2D" parent="Teleporters" unique_id=1089370172]
+position = Vector2(1776, 309)
+
+[node name="game_start" type="Marker2D" parent="Teleporters" unique_id=1594176582]
+position = Vector2(2706, 1705)
 
 [node name="Environment" type="Node2D" parent="." unique_id=783842434]
 y_sort_enabled = true
@@ -71,6 +76,15 @@ scale = Vector2(0.7049998, 0.48124966)
 
 [node name="Bones" parent="Environment" unique_id=1606073443 instance=ExtResource("5_41bnu")]
 position = Vector2(2808, 1794)
+
+[node name="Bones3" parent="Environment" unique_id=1523385481 instance=ExtResource("5_41bnu")]
+position = Vector2(2628, 1782)
+
+[node name="Bones4" parent="Environment" unique_id=1593478768 instance=ExtResource("5_41bnu")]
+position = Vector2(2863, 1698)
+
+[node name="Bones5" parent="Environment" unique_id=538209203 instance=ExtResource("5_41bnu")]
+position = Vector2(2839, 1503)
 
 [node name="Bones2" parent="Environment" unique_id=521683404 instance=ExtResource("5_41bnu")]
 position = Vector2(1500, 577)
@@ -135,6 +149,3 @@ position = Vector2(2611, 1475)
 position = Vector2(692, 1546)
 idle_tex = ExtResource("16_fiysb")
 talk_tex = ExtResource("17_wfap3")
-
-[node name="Player" parent="." unique_id=1888285931 instance=ExtResource("4_4g07q")]
-position = Vector2(2682, 1745)

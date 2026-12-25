@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var quit_button: Button = $"Quit Button"
 
 func _ready() -> void:
-	start_button.pressed.connect(func(): Game.load_level(start_game_level))
+	start_button.pressed.connect(func(): SceneManger.go_to("castle_intro", "game_start"))
 	quit_button.pressed.connect(Game.quit_game)
 	
 	start_button.grab_focus()

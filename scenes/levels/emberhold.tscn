@@ -7,9 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://drv0hqw352gcy" path="res://scenes/environment/pine_a.tscn" id="4_80n0x"]
 [ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="5_k61rb"]
 [ext_resource type="PackedScene" uid="uid://b0w6m1axsc2ov" path="res://scenes/environment/pine_b.tscn" id="5_l4x3p"]
-[ext_resource type="PackedScene" uid="uid://yk2w8rpu34k" path="res://scenes/levels/castle_intro.tscn" id="6_80n0x"]
 [ext_resource type="PackedScene" uid="uid://dhoay1r5ua6oo" path="res://scenes/environment/house_inn.tscn" id="6_k4n3f"]
-[ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="7_lxuw0"]
 
 [node name="Emberhold" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -46,7 +44,14 @@ polygon = PackedVector2Array(1628, 775, 1390, 661, 1522, 159, 1440, 17, 1258, -4
 [node name="Teleporter" parent="Teleporters" unique_id=1137011257 instance=ExtResource("5_k61rb")]
 position = Vector2(75, 1023)
 scale = Vector2(0.9103129, 2.5924504)
-scene_to_load = ExtResource("6_80n0x")
+scene_to_load = "castle_intro"
+spawn_point_name = "exit"
+
+[node name="entrance" type="Marker2D" parent="Teleporters" unique_id=1716222716]
+position = Vector2(89, 1039)
+
+[node name="exit" type="Marker2D" parent="Teleporters" unique_id=784504031]
+position = Vector2(2822, 1102)
 
 [node name="Environment" type="Node2D" parent="." unique_id=783842434]
 y_sort_enabled = true
@@ -78,6 +83,3 @@ y_sort_enabled = true
 
 [node name="NPCs" type="Node2D" parent="." unique_id=961935993]
 y_sort_enabled = true
-
-[node name="Player" parent="." unique_id=1888285931 instance=ExtResource("7_lxuw0")]
-position = Vector2(332, 1151)

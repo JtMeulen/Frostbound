@@ -25,6 +25,7 @@ buses/default_bus_layout="uid://lpiy7cx1wgsh"
 [autoload]
 
 Game="*uid://ctmcb0kqwucb"
+SceneManger="*uid://d27yggyol8nec"
 TimeManager="*uid://y4p3lqumdpuf"
 Story="*uid://ck484olc4bnau"
 Dialog="*uid://ct21n35od7xmv"
