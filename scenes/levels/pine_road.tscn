@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://lb4kf5eppf3g" path="res://scenes/levels/template.tscn" id="1_th617"]
 [ext_resource type="Texture2D" uid="uid://buo7fktkcp54l" path="res://assets/maps/pine_road_map.png" id="2_e56c5"]
-[ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="3_bvd1n"]
 [ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="3_c20yf"]
 [ext_resource type="PackedScene" uid="uid://dixkjc5m3e5fd" path="res://scenes/enemies/bat.tscn" id="4_c20yf"]
 [ext_resource type="PackedScene" uid="uid://b1svntu30jo7b" path="res://scenes/interactables/mine_door.tscn" id="4_u8iu1"]
@@ -102,6 +101,3 @@ position = Vector2(524, 1047)
 
 [node name="Ghoul2" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="4" unique_id=1092527923 instance=ExtResource("5_8i5ip")]
 position = Vector2(326, 864)
-
-[node name="Player" parent="." index="10" unique_id=1888285931 instance=ExtResource("3_bvd1n")]
-position = Vector2(367, 1475)
