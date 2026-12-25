@@ -2,7 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://lb4kf5eppf3g" path="res://scenes/levels/template.tscn" id="1_th617"]
 [ext_resource type="Texture2D" uid="uid://buo7fktkcp54l" path="res://assets/maps/pine_road_map.png" id="2_e56c5"]
+[ext_resource type="PackedScene" uid="uid://3o5i8kwgeh0s" path="res://scenes/player.tscn" id="3_bvd1n"]
 [ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="3_c20yf"]
+[ext_resource type="PackedScene" uid="uid://dixkjc5m3e5fd" path="res://scenes/enemies/bat.tscn" id="4_c20yf"]
+[ext_resource type="PackedScene" uid="uid://b1svntu30jo7b" path="res://scenes/interactables/mine_door.tscn" id="4_u8iu1"]
+[ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="5_8i5ip"]
+[ext_resource type="PackedScene" uid="uid://b0w6m1axsc2ov" path="res://scenes/environment/pine_b.tscn" id="5_v5bc7"]
+[ext_resource type="PackedScene" uid="uid://drv0hqw352gcy" path="res://scenes/environment/pine_a.tscn" id="6_8i5ip"]
+[ext_resource type="PackedScene" uid="uid://jmmxwlvbw500" path="res://scenes/environment/bones.tscn" id="6_tttyg"]
 
 [node name="PineRoad" unique_id=1920589346 instance=ExtResource("1_th617")]
 
@@ -10,7 +17,7 @@
 texture = ExtResource("2_e56c5")
 
 [node name="CollisionPolygon2D" parent="Wall Collisions" parent_id_path=PackedInt32Array(1852057523) index="0" unique_id=1897180827]
-polygon = PackedVector2Array(-1334, 1453, -661.90826, 1478.0142, -340, 1311, -81, 1208, 178, 918, 208, 742, 136, 698, 223, 441, 300, 603, 482, 741, 609, 745, 733, 674, 882, 920, 1018, 924, 1204, 1019, 1315, 1075, 1435, 1043, 1722, 1047, 1724, 628, 1528, 534, 1232, 543, 1204, 328, 1118, 176, 927, 56, 467, 22, -83, 60, -278, 227, -433, 336, -608, 485, -1009, 491, -1106, 569, -1102, 764, -1073, 1058, -1088, 1100, -1353, 1058)
+polygon = PackedVector2Array(-1334, 1453, -661.90826, 1478.0142, -340, 1311, -81, 1208, 178, 918, 208, 742, 224, 684, 232, 635, 296, 622, 370, 653, 482, 741, 609, 745, 733, 674, 882, 920, 1018, 924, 1204, 1019, 1315, 1075, 1435, 1043, 1722, 1047, 1724, 628, 1528, 534, 1232, 543, 1204, 328, 1118, 176, 927, 56, 467, 22, -83, 60, -278, 227, -433, 336, -608, 485, -780, 480, -781, 384, -860, 325, -938, 388, -940, 482, -1009, 491, -1106, 569, -1102, 764, -1073, 1058, -1088, 1100, -1353, 1058)
 
 [node name="Teleporter" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="0" unique_id=1137011257]
 position = Vector2(90, 1493)
@@ -29,3 +36,72 @@ position = Vector2(2961, 1086)
 
 [node name="west" type="Marker2D" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="3" unique_id=935887357]
 position = Vector2(103, 1545)
+
+[node name="PineA" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="0" unique_id=1896377077 instance=ExtResource("6_8i5ip")]
+position = Vector2(1575, 872)
+
+[node name="PineB" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="1" unique_id=1859012096 instance=ExtResource("5_v5bc7")]
+position = Vector2(786, 1091)
+
+[node name="PineB2" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="2" unique_id=1591006896 instance=ExtResource("5_v5bc7")]
+position = Vector2(786, 1091)
+
+[node name="PineB3" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="3" unique_id=340970029 instance=ExtResource("5_v5bc7")]
+position = Vector2(745, 1192)
+
+[node name="PineB4" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="4" unique_id=1084033911 instance=ExtResource("5_v5bc7")]
+position = Vector2(840, 1241)
+
+[node name="PineB5" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="5" unique_id=71949498 instance=ExtResource("5_v5bc7")]
+position = Vector2(751, 1322)
+
+[node name="PineA2" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="6" unique_id=1195950313 instance=ExtResource("6_8i5ip")]
+position = Vector2(845, 1390)
+
+[node name="PineB6" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="7" unique_id=544554981 instance=ExtResource("5_v5bc7")]
+position = Vector2(668, 1406)
+
+[node name="PineA3" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="8" unique_id=664137866 instance=ExtResource("6_8i5ip")]
+position = Vector2(722, 1032)
+
+[node name="PineA4" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="9" unique_id=1695618229 instance=ExtResource("6_8i5ip")]
+position = Vector2(713, 834)
+
+[node name="PineB7" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="10" unique_id=1635921058 instance=ExtResource("5_v5bc7")]
+position = Vector2(767, 904)
+
+[node name="PineA5" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="11" unique_id=107132388 instance=ExtResource("6_8i5ip")]
+position = Vector2(804, 945)
+
+[node name="PineB8" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="12" unique_id=352695312 instance=ExtResource("5_v5bc7")]
+position = Vector2(648, 1283)
+
+[node name="Bones" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="13" unique_id=1606073443 instance=ExtResource("6_tttyg")]
+position = Vector2(271, 950)
+
+[node name="PineB9" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="14" unique_id=886137556 instance=ExtResource("5_v5bc7")]
+position = Vector2(753, 737)
+
+[node name="PineA6" parent="Environment" parent_id_path=PackedInt32Array(783842434) index="15" unique_id=1520425046 instance=ExtResource("6_8i5ip")]
+position = Vector2(788, 784)
+
+[node name="MineDoor" parent="Interactables" parent_id_path=PackedInt32Array(1377236092) index="0" unique_id=1172081672 instance=ExtResource("4_u8iu1")]
+position = Vector2(492, 700)
+
+[node name="Bat" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="0" unique_id=1592554846 instance=ExtResource("4_c20yf")]
+position = Vector2(2151, 407)
+
+[node name="Bat2" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="1" unique_id=1599682708 instance=ExtResource("4_c20yf")]
+position = Vector2(2320, 577)
+
+[node name="Bat3" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="2" unique_id=553217125 instance=ExtResource("4_c20yf")]
+position = Vector2(2047, 590)
+
+[node name="Ghoul" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="3" unique_id=1741172806 instance=ExtResource("5_8i5ip")]
+position = Vector2(524, 1047)
+
+[node name="Ghoul2" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="4" unique_id=1092527923 instance=ExtResource("5_8i5ip")]
+position = Vector2(326, 864)
+
+[node name="Player" parent="." index="10" unique_id=1888285931 instance=ExtResource("3_bvd1n")]
+position = Vector2(367, 1475)

@@ -72,5 +72,18 @@ const CONVOS := {
 		],
 	}],
 	"castle_exit_gate": [{lines = ["The gate is locked."]}],
+	"mine_door_closed": [
+		{
+			name = "Vael", portrait = "vael",
+			lines = ["[i](Something is scraping on the other side.)[/i]"],
+		},
+		{
+			name = "Pale King", portrait = "king_shrouded",
+			lines = [
+				"Leave it. It is not time.", 
+				"The ore in this mine will feed my forges,", 
+				"and the road must belong to me first.",
+			],
+		},],
 	"general_nothing_happens": [{lines = ["Nothing happens."]}],
 }

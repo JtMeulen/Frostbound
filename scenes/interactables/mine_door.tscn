@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b1svntu30jo7b"]
+
+[ext_resource type="PackedScene" uid="uid://dgvwedirb2467" path="res://scenes/interactables/interactable.tscn" id="1_wt8nb"]
+[ext_resource type="Texture2D" uid="uid://btfjb6asf35rk" path="res://assets/map_props/mine_boards.png" id="2_6hjkj"]
+[ext_resource type="Script" uid="uid://m4leobgrvuvm" path="res://scripts/interactables/mine_door.gd" id="2_8jnrs"]
+
+[node name="MineDoor" unique_id=1172081672 instance=ExtResource("1_wt8nb")]
+script = ExtResource("2_8jnrs")
+
+[node name="Sprite2D" parent="." index="0" unique_id=241926552]
+position = Vector2(1, -78)
+texture = ExtResource("2_6hjkj")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1277824598]
+position = Vector2(-1, -17)
+scale = Vector2(1.239999, 1)
+
+[node name="InteractionZone" parent="." index="2" unique_id=180541516]
+scale = Vector2(1.1999986, 1)

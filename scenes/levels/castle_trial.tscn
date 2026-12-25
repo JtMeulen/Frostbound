@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://lb4kf5eppf3g" path="res://scenes/levels/template.tscn" id="1_r1813"]
 [ext_resource type="Texture2D" uid="uid://cbkxkqvq7nvsv" path="res://assets/maps/trial_map.png" id="2_y27rg"]
 [ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="3_ij5hw"]
+[ext_resource type="PackedScene" uid="uid://cai5s0garrq8l" path="res://scenes/enemies/ghoul.tscn" id="4_y27rg"]
 
 [node name="CastleTrial" unique_id=1920589346 instance=ExtResource("1_r1813")]
 
@@ -31,3 +32,7 @@ position = Vector2(598, 2140)
 
 [node name="east" type="Marker2D" parent="Teleporters" parent_id_path=PackedInt32Array(1771339185) index="3" unique_id=21228217]
 position = Vector2(2745, 567)
+
+[node name="Boss" parent="Enemies" parent_id_path=PackedInt32Array(872503996) index="0" unique_id=1592554846 instance=ExtResource("4_y27rg")]
+position = Vector2(902, 857)
+scale = Vector2(2.4299998, 2.4299998)

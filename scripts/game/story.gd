@@ -6,6 +6,7 @@ enum Flags {
 	BRAZIER_1,
 	BRAZIER_2,
 	CASTLE_GATE_OPEN,
+	MINE_OPEN
 }
 
 var story_flags := {}

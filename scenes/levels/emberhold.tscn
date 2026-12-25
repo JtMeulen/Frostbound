@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cwe2qgf67k2t4" path="res://scenes/teleporter.tscn" id="5_k61rb"]
 [ext_resource type="PackedScene" uid="uid://b0w6m1axsc2ov" path="res://scenes/environment/pine_b.tscn" id="5_l4x3p"]
 [ext_resource type="PackedScene" uid="uid://dhoay1r5ua6oo" path="res://scenes/environment/house_inn.tscn" id="6_k4n3f"]
+[ext_resource type="PackedScene" uid="uid://c5xypa7aqa14l" path="res://scenes/enemies/archer.tscn" id="9_k61rb"]
 
 [node name="Emberhold" type="Node2D" unique_id=1920589346]
 y_sort_enabled = true
@@ -80,6 +81,15 @@ y_sort_enabled = true
 
 [node name="Enemies" type="Node2D" parent="." unique_id=872503996]
 y_sort_enabled = true
+
+[node name="Archer" parent="Enemies" unique_id=1592554846 instance=ExtResource("9_k61rb")]
+position = Vector2(663, 1251)
+
+[node name="Archer2" parent="Enemies" unique_id=448018711 instance=ExtResource("9_k61rb")]
+position = Vector2(656, 1046)
+
+[node name="Archer3" parent="Enemies" unique_id=1806796069 instance=ExtResource("9_k61rb")]
+position = Vector2(535, 1476)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=961935993]
 y_sort_enabled = true
